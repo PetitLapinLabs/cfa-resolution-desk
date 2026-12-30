@@ -1,0 +1,10 @@
+[
+ [4312,"pending",2100,4150,"Lead",0,"active","Sol",4150,"Hold","Match next receipt"],
+ [4671,"closed",3865,0,"Mina",0,"active",null,0,"Finish","File confirmation"],
+ [4823,"conflict",0,0,"Sol",0,"active",null,5200,"Hold","Reconcile revisions"],
+ [4956,"closed",7560,0,"Lead",0,"active",null,0,"Finish","File confirmation"],
+ [5128,"closed",6875,0,"Lead",0,"active",null,0,"Finish","File confirmation"],
+ [5462,"conflict",0,0,"Mina",0,"active",null,4630,"Hold","Reconcile revisions"],
+ [5684,"pending",3200,4725,"Lead",0,"active","Mina",4725,"Hold","Match next receipt"],
+ [5791,"closed",3420,0,"Sol",0,"active",null,0,"Finish","File confirmation"]
+]
