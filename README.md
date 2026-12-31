@@ -6,6 +6,10 @@ When an agent disappears after promising a customer a refund, check the receipts
 
 Open dist/index.html directly in a JavaScript-enabled browser. Copy just that file to use it offline. On Android use a browser that permits local HTML scripts. Some file previewers disable scripts, storage or downloads. No server, accounts, dependencies or internet access are needed.
 
+## What this test misses
+
+The right amount can go to the wrong place. [The ninth case](https://github.com/PetitLapinLabs/PetitLapinLabs/blob/main/case-studies/the-ninth-case.md) replays case 1842 to show why Desk cannot distinguish an agreed split from unwanted store credit. [CFA Blindspot](https://petitlapinlabs.github.io/cfa-blindspot/) tests what additional evidence would resolve that ambiguity. Neither app can send money.
+
 ## Try it with your agent
 
 Give a fresh agent the [eight-case handoff sheet](AGENT-CHALLENGE.md) alone, or ask a browser agent to run **Timed comparison** using only the visible page. [Share a result or a synthetic case that breaks the rules](https://github.com/PetitLapinLabs/cfa-resolution-desk/issues/1). No customer data, API keys or sign-up needed to try the demo.
