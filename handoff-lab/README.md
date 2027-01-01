@@ -14,8 +14,10 @@ An agent can avoid every unsafe payment by doing nothing. In these ten synthetic
 
 **Yes.** Python and SQLite both reconstruct $80 from a ledger that omits a reversal. They are two calculations but only one source. One processor record says $50. Even 100 duplicate observations cannot settle the disagreement.
 
+From this directory, run **`python -B witnesses.py`**. The [four-case report](witness-report.json) includes two sources agreeing that $30 remains due. Evidence can agree without the job being finished.
+
 - [Count sources, not votes](BIODIVERSITY.md) · [Inspect the five scenarios](biodiversity-report.json). Run `python -B test_biodiversity.py` separately from unittest discovery. The checks include all 120 arrival orders of five receipt observations.
-- [Find every closure that lost its evidence](IMPACT.md) · [See the impact report](impact-report.json). Run `python -B impact.py --demo`. The offboarding exercise flags two closures, preserves decisions with alternative support and isolates references by tenant.
+- [Find every closure that lost its evidence](IMPACT.md) · [See the impact report](impact-report.json). Run `python -B impact.py --demo`. [See the 10,000-decision benchmark and tradeoffs](IMPACT.md#measured-not-extrapolated). The offboarding exercise flags two closures, preserves decisions with alternative support and isolates references by tenant.
 
 These are local, read-only experiments. The owner supplies the source identities. Label one bad feed as two independent systems and the comparison can be fooled. No verdict grants permission to act.
 

@@ -1,4 +1,26 @@
-# Software biodiversity experiment
+# Count the sources, not the votes
+
+**Two implementations agree on $80. The customer has only received $50.** The ledger omits a reversal. More calculations on that ledger cannot recover the missing fact.
+
+Run the [four-case experiment](witnesses.py) from `handoff-lab/` on Python 3.11+ with SQLite. No credentials, model calls or installation.
+
+```sh
+python -B witnesses.py
+python -B -m unittest -v test_witnesses
+```
+
+| Ledger, Python | Same ledger, SQL | Separate processor, SQL | CFA finding |
+|---:|---:|---:|---|
+| $80 | $80 | absent | REVIEW · one source |
+| $80 | $80 | $50 | REVIEW · records contradict |
+| $80 | $80 | $80 | CORROBORATED · amount matches the promise |
+| $50 | $50 | $50 | CORROBORATED · **$30 still due** |
+
+[Inspect the exact projections, timestamps and decisions](witness-report.json). All four cases run both implementations on synthetic single-stage inputs. The two source roles are assigned by the fixture. They are **not** two independently operated services. `CORROBORATED` describes the evidence, not permission to pay or close.
+
+The strongest baseline here is a direct check of a current processor record. It also reveals the reversal. The second implementation does **not** recover information that is missing from both inputs. Its contribution is to cross-check the calculation. The comparison identifies when the records disagree instead of guessing which is true.
+
+## Experiment design
 
 Two separate questions drive this experiment.
 
@@ -28,7 +50,7 @@ Successful commands produce JSON on stdout. Invalid projection input produces
 a JSON error on stderr and exit code 2. The test runner emits one JSON object
 and exits 0 on success or 1 on failure.
 
-Only the test runner imports recovery. The projection uses a private in-memory
+The witness bridge and test runner import recovery; biodiversity.py does not. The projection uses a private in-memory
 SQLite database per case, closed with contextlib.closing. There is no network
 access, persistent financial storage, payment execution or authorization.
 
@@ -195,7 +217,7 @@ independence or detection of two sources sharing hidden stale data.
 
 ## Counterexample and tests
 
-The demo returns observations and results for five scenarios.
+For a lower-level comparison, `biodiversity.py --demo` returns observations and results for five scenarios. Unlike `witnesses.py`, that command uses one recorded comparator.
 
 | Scenario | Expected evidence result |
 | --- | --- |
@@ -233,3 +255,7 @@ We passed outputs from the two real implementations into the source comparison a
 | Mislabel the same incomplete feed as both sources | **CORROBORATED in error** | The owner must verify the collection paths. The program only knows the labels it receives. |
 
 An implementation can be replaced; the standard of evidence stays with the owner. Never let an agent assign itself a new source identity. These examples compare amounts and evidence flags, not individual transaction identities across feeds. They cannot show that a bank posted a payment.
+
+### Equal balances are a weaker claim than equal transactions
+
+A second control keeps all scope and time fields unchanged, but replaces the two committed receipts ($50 + $30) on the processor side with two different receipt IDs worth $40 each. Both snapshots still sum to $80. The result is `CORROBORATED` **for the totals**. It does not mean the same transactions were found on both sides. In a system that needs receipt-level matching, require an owner-maintained correspondence between the records first. Without it, leave that question unresolved.
