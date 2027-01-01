@@ -96,14 +96,35 @@ def validate(data):
 
 def supported(groups, fresh):
     known = set(fresh)
-    while True:
-        added = {key for key, alternatives in groups.items()
-                 if key not in known and any(
-                     all(ref in known for ref in group)
-                     for group in alternatives)}
-        if not added:
-            return known
-        known.update(added)
+    queue = deque(known)
+    reverse = defaultdict(list)
+    remaining = []
+    owners = []
+
+    # Each distinct reference contributes once to its AND group.
+    for key, alternatives in groups.items():
+        for group in alternatives:
+            refs = set(group)
+            index = len(remaining)
+            remaining.append(len(refs))
+            owners.append(key)
+            for ref in refs:
+                reverse[ref].append(index)
+            if not refs and key not in known:
+                known.add(key)
+                queue.append(key)
+
+    # Completing any alternative supports its decision exactly once.
+    while queue:
+        ref = queue.popleft()
+        for index in reverse.get(ref, ()):
+            remaining[index] -= 1
+            if remaining[index] == 0:
+                key = owners[index]
+                if key not in known:
+                    known.add(key)
+                    queue.append(key)
+    return known
 
 
 def candidates(invalid, reverse_proof, reverse_decision):

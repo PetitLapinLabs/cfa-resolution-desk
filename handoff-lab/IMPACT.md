@@ -6,6 +6,23 @@ Answer the question "what else was closed based on that evidence?"
 It uses Python 3.8+ and the standard library. No installation, network,
 credentials, or external services are required.
 
+## One withdrawn report, two different outcomes
+
+```mermaid
+flowchart TD
+    R["Report v1 withdrawn"] --> A["Account disabled?"]
+    R --> B["Access revoked?"]
+    X["Separate current receipt"] --> B
+    A --> C["Reopen account ticket"]
+    B --> D["Keep access ticket closed"]
+    classDef lost fill:#fee6cf,color:#522706,stroke:#c56020
+    classDef kept fill:#cff3e7,color:#123d33,stroke:#23725f
+    class A,C lost
+    class B,D kept
+```
+
+**Why the split?** Both checks cited the report. Only one still has enough evidence without it. Withdraw the backup receipt too, and both tickets need review. The example concerns claims **about** access, never a command to restore access.
+
 ## Run
 
     python impact.py --demo
@@ -199,16 +216,67 @@ Support describes logical sufficiency under the supplied alternatives.
 It does not establish which alternative a human historically relied on.
 The report identifies possible exposure and simulated loss of support.
 
-The implementation holds the input and indexes in memory. Fixed-point
-evaluation rescans decisions until stable. It targets small synthetic
-datasets and has no persistent storage, enforcement, or remediation.
+Input and indexes reside in memory. This is a synthetic experiment. There is no persistent storage, access enforcement or automatic remediation.
 
 The supplied tests cover the CLI and analysis independently of any
-external service. All eight tests passed on Windows and Linux.
+external service. All eleven tests passed on Windows and Linux.
 The Linux replay of the [input](impact-input.json) matched the [published report](impact-report.json).
 
-### Where to draw the boundary
+## Where to draw the boundary
 
 A supported decision means its *evidence formula* is satisfied, not that a reviewer has closed it. An open decision with adequate evidence can therefore support a dependent claim. Do not use that edge to mean a required approval was granted. Model an approval as its own current proof. A report includes every tenant in the supplied snapshot, so a trusted operator must isolate inputs and outputs before sharing.
 
 For a real-world distinction, Microsoft documents that [revoking identity-provider access](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access) does not by itself revoke every application session. A second copy of an identity-provider export is not a receipt from the application. This fixture uses no Microsoft data or APIs.
+
+
+## Scaling the dependency check
+
+The [first implementation](https://github.com/PetitLapinLabs/cfa-resolution-desk/blob/e0d896cea3e2adf72d12209a2e8ebaed7f50be35/handoff-lab/impact.py) made a full pass over the decision graph whenever it found another layer of support. A chain of 600 decisions took 600 such rounds to prove.
+
+The new evaluator counts the distinct prerequisites left in each alternative. Each newly established fact goes onto a queue once. Only alternatives that reference it are notified. A decision becomes supported when **one** alternative reaches zero. This uses an extra in-memory index. The propagation step is linear in facts, alternatives and listed references under normal hash-table costs. The whole report is not: it still validates the batch and sorts output, and it rebuilds support twice per analysis.
+
+### Measured, not extrapolated
+
+Median wall time for one call to `impact.analyze`, milliseconds. Lower is better.
+
+| Synthetic topology | Original | Worklist |
+|---|---:|---:|
+| 600 decisions in sequence | 240.132 | 6.964 |
+| 600 sharing a single proof | 7.067 | 7.948 |
+| 10,000 in sequence | not run | 178.970 |
+| 10,000 sharing a single proof | not run | 145.335 |
+
+The deep case improved by about **34×** here. The wide case at 600 did **not** show a gain. The spread of observations overlaps for that case. Treat this as a check of the failure mode, not a throughput guarantee. It excludes network, persistence, loading JSON, building the input and serializing results.
+
+**Method.** Linux x86-64, CPython 3.12.16, `PYTHONHASHSEED=0`, one process, one warm-up and seven timed calls per shape and version. Alternate the version that runs first and collect garbage before each call outside the timer. Take `demo()`, keep proofs and invalidations, replace the decisions with copies of its first closed decision numbered from string `0`. For the chain, make each decision after 0 depend solely on the preceding one. For the wide case, keep all copies dependent solely on T1/report version 1. All decisions must be candidates for reopening and report REOPEN. Both implementations produced identical reports at 600. The two 10,000-decision cases were checked only on the new implementation.
+
+<details>
+<summary>Seven individual measurements per case, in ms</summary>
+
+```text
+600 chain
+old 240.132 [283.038, 240.007, 240.132, 245.413, 239.244, 237.382, 262.512]
+new 6.964 [13.21, 8.027, 7.735, 6.752, 6.964, 5.874, 6.544]
+600 fanout
+old 7.067 [4.674, 7.72, 7.766, 8.207, 4.399, 6.47, 7.067]
+new 7.948 [3.935, 8.405, 7.965, 6.659, 7.948, 7.99, 6.899]
+10000 chain
+new 178.97 [173.721, 173.479, 182.69, 174.31, 238.789, 178.97, 179.154]
+10000 fanout
+new 145.335 [153.662, 144.534, 148.785, 145.335, 142.931, 143.708, 146.758]
+```
+
+</details>
+
+### Reproduce the algorithm comparison
+
+From `handoff-lab/` run:
+
+```sh
+python -B -m unittest -v test_impact
+python -B -c "import test_impact; test_impact.benchmark_supported()"
+```
+
+The second command deliberately times only the **support kernel** before and after invalidation, not the end-to-end table above. The test module retains the slow reference for comparison. Its seeded 500 small graphs produce 1,000 before/after comparisons, including duplicate dependencies and cycles. No time cutoff is required to pass. The 10,000-decision tests cover both topologies.
+
+**Next question:** can a persistent index update just the affected component without leaving a self-supporting cycle behind? This version deliberately recomputes the least fixed point, so a lost anchor cannot sustain its own dependents.

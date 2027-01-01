@@ -1,5 +1,6 @@
 import copy
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -29,9 +30,105 @@ def decision(name):
     return {"kind": "decision", "id": name}
 
 
+def slow_supported(groups, fresh):
+    known = set(fresh)
+    while True:
+        added = {key for key, alternatives in groups.items()
+                 if key not in known and any(
+                     all(ref in known for ref in group)
+                     for group in alternatives)}
+        if not added:
+            return known
+        known.update(added)
+
+
+def support_graph(shape, size):
+    anchor = ('T1', 'anchor', 1)
+    groups = {}
+    previous = anchor
+    for i in range(size):
+        key = ('T1', 'D' + str(i))
+        groups[key] = [[previous if shape == 'chain' else anchor]]
+        previous = key
+    return groups, {anchor}
+
+
+def benchmark_supported():
+    from time import perf_counter
+
+    for shape in ('chain', 'fanout'):
+        for size in (600, 10000):
+            groups, fresh = support_graph(shape, size)
+            algorithms = (slow_supported, impact.supported) if size == 600 else (impact.supported,)
+            for algorithm in algorithms:
+                start = perf_counter()
+                before = algorithm(groups, fresh)
+                after = algorithm(groups, set())
+                elapsed = perf_counter() - start
+                if before != set(groups) | fresh or after:
+                    raise AssertionError('unexpected support result')
+                print(f'{shape} {size} {algorithm.__name__}: {elapsed:.6f}s')
+
+
 class ImpactTests(unittest.TestCase):
     def setUp(self):
         self.data = impact.demo()
+
+    def test_supported_matches_slow_reference(self):
+        rng = random.Random(20270101)
+        proofs = [('T1', 'P' + str(i), 1) for i in range(5)]
+        missing = [('T1', 'absent'), ('T1', 'missing', 1)]
+        for case in range(500):
+            keys = [('T1', 'D' + str(i)) for i in range(rng.randint(2, 12))]
+            pool = proofs + keys + missing
+            groups = {}
+            for key in keys:
+                alternatives = []
+                for _ in range(rng.randint(1, 4)):
+                    group = [rng.choice(pool) for _ in range(rng.randint(1, 4))]
+                    if rng.randrange(3) == 0:
+                        group.append(rng.choice(group))
+                    alternatives.append(group)
+                groups[key] = alternatives
+            # Include a cycle with an independent, removable anchor.
+            groups[keys[0]].extend([[keys[1]], [proofs[0], proofs[0]]])
+            groups[keys[1]].append([keys[0]])
+            fresh = {p for p in proofs if rng.randrange(2)} | {proofs[0]}
+            invalid = {p for p in proofs if rng.randrange(2)} | {proofs[0]}
+            for stage, available in (('before', fresh), ('after', fresh - invalid)):
+                with self.subTest(case=case, stage=stage):
+                    expected = slow_supported(groups, available)
+                    self.assertEqual(impact.supported(groups, available), expected)
+
+    def test_supported_duplicate_refs_cycles_and_empty_groups(self):
+        anchor = ('T1', 'anchor', 1)
+        missing = ('T1', 'missing', 1)
+        a, b, c, d, e, f, g, h = [('T1', name) for name in 'ABCDEFGH']
+        groups = {
+            a: [[b], [anchor, anchor]],
+            b: [[a, a]],
+            c: [[a, b, b], [anchor]],
+            d: [[c, missing]],
+            e: [[e]],
+            f: [[]],
+            g: [[f, f]],
+            h: [],
+        }
+        for fresh, expected in (({anchor}, {anchor, a, b, c, f, g}),
+                                (set(), {f, g})):
+            with self.subTest(fresh=fresh):
+                self.assertEqual(slow_supported(groups, fresh), expected)
+                self.assertEqual(impact.supported(groups, fresh), expected)
+
+    def test_supported_large_chain_and_fanout(self):
+        for shape in ('chain', 'fanout'):
+            with self.subTest(shape=shape):
+                groups, fresh = support_graph(shape, 10000)
+                before = impact.supported(groups, fresh)
+                self.assertEqual(before, set(groups) | fresh)
+                self.assertEqual(len(before), 10001)
+                after = impact.supported(groups, set())
+                self.assertEqual(after, set())
 
     def test_expected_statuses_and_scope(self):
         original = copy.deepcopy(self.data)
