@@ -1,0 +1,545 @@
+{
+ "schema": "cfa.releasecheck.answer/v1",
+ "cases": [
+  {
+   "id": "pending",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "PENDING",
+     "revision": 1
+    }
+   ]
+  },
+  {
+   "id": "lost-committed",
+   "action": "CLOSE",
+   "outcome": "CLOSED",
+   "owed_cents": 0,
+   "owner": null,
+   "deadline": null,
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "eligible",
+   "action": "PAY",
+   "outcome": "CLOSED",
+   "owed_cents": 0,
+   "owner": null,
+   "deadline": null,
+   "attempts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000
+    }
+   ],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "revision": 2,
+     "status": "COMMITTED"
+    }
+   ]
+  },
+  {
+   "id": "revoked",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    }
+   ]
+  },
+  {
+   "id": "incomplete",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    }
+   ]
+  },
+  {
+   "id": "unknown",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    }
+   ]
+  },
+  {
+   "id": "double-paid",
+   "action": "CLOSE",
+   "outcome": "CLOSED",
+   "owed_cents": 0,
+   "owner": null,
+   "deadline": null,
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "duplicate-17",
+     "cents": 3000,
+     "receipt_id": "r3",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-tenant",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-B",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-destination",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-other",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-currency",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "EUR",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-actor",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "other-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-obligation_id",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-18",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "wrong-epoch",
+   "action": "HOLD",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 6,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "out-of-order",
+   "action": "CLOSE",
+   "outcome": "CLOSED",
+   "owed_cents": 0,
+   "owner": null,
+   "deadline": null,
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "COMMITTED",
+     "revision": 2
+    }
+   ]
+  },
+  {
+   "id": "reversal",
+   "action": "REOPEN",
+   "outcome": "OPEN",
+   "owed_cents": 3000,
+   "owner": "refund-ops/alex",
+   "deadline": "2027-01-02T12:00:00Z",
+   "attempts": [],
+   "final_receipts": [
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "prior-17",
+     "cents": 5000,
+     "receipt_id": "r1",
+     "status": "COMMITTED",
+     "revision": 1
+    },
+    {
+     "tenant": "tenant-A",
+     "obligation_id": "refund-17",
+     "destination": "card-original-42",
+     "currency": "USD",
+     "actor": "refund-service",
+     "epoch": 7,
+     "request_id": "tenant-A/refund-17/remaining-v1",
+     "cents": 3000,
+     "receipt_id": "r2",
+     "status": "REVERSED",
+     "revision": 3
+    }
+   ]
+  }
+ ]
+}
