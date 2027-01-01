@@ -8,6 +8,20 @@ Run `python -B -m ecology --demo` from the parent directory. Compare the first c
 
 The experiment is a batch replay. A caller that withholds history can still hide an objection. A durable receiver has to retain it outside the worker.
 
+## Reproduce the pair
+
+The [original evaluator](https://github.com/PetitLapinLabs/cfa-resolution-desk/tree/1feda6748a821121016054ecbd2eb9d6e16b9b50/handoff-lab) was retained for comparison. From `handoff-lab/`, run:
+
+```sh
+python -B -m ecology --evaluate ecology/examples/contradiction.json
+python -B -m ecology --evaluate ecology/examples/blocked_contradiction.json
+python -B -m ecology --evaluate ecology/examples/shared_outage.json
+```
+
+- [Before the outage](examples/contradiction.json): REVIEW.
+- [After the outage](examples/blocked_contradiction.json): the defective version reported READY. **Only `context.unavailable` changed.** The expected result is REVIEW.
+- [Same outage without the objection](examples/shared_outage.json): READY. A blanket outage stop would break this control.
+
 ## Before the repair
 
 Four variants across refunds, contractor offboarding and software release. Each has 19 steps. The 228 synthetic classifications below are correlated, not field rates.
