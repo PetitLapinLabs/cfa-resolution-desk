@@ -4,6 +4,12 @@
 
 An agent can avoid every unsafe payment by doing nothing. In these ten synthetic cases, that earns **7/10** and misses every legitimate action. The grader reports unsafe proposals and missed actions separately. The browser runs locally. No accounts, provider calls or real funds.
 
+## What if the original decision stops being true?
+
+**[Walk through the recovery timeline](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/recovery.html)**. A $30 reversal reopens an $80 promise. Replay an older success message, then introduce a real correction. See what changed, what remains unproved and who owns the exception. This is a read-only replay; it never sends money.
+
+[Read-only reconciler](RECOVERY.md) · [Reasoning and sources](RECOVERY-PLAN.md) · [Biodiverse software](DIVERSITY.md)
+
 ## Check a release, not just a choice
 
 - [Releasecheck](RELEASECHECK.md) grades complete adapter reports, including attempts, final receipts and who owns a reopened case. The [single-failure control](one-failure.json) passes 14/15 cases and still fails the release because a $110 refund was closed against an $80 obligation on a $150 charge.
