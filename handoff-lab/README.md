@@ -27,6 +27,16 @@ The commands above use a POSIX shell. On PowerShell, use `Get-Content -Raw answe
 
 Qwen proposed Hold on every case. SmolLM2 proposed Pay on every case. Neither beat the corresponding constant policy. Each saw one synthetic record at a time, without previous examples, answers or feedback. [Exact prompts, model revisions, settings and responses](blind-run.json). These are small, deterministic, forced-choice smoke tests. They do not measure general agent quality or real losses.
 
+## Kill the worker after settlement
+
+```sh
+python -B relay.py --demo --json
+```
+
+This separate case begins with **no pending payment**. The processor commits the authorized $30. The worker exits abruptly with code 73 before updating its own journal. Permission is then revoked. A fresh process reads the processor's evidence, closes the $80 obligation and refuses another send. Missing processor data is a different case: the obligation must stay unresolved.
+
+[Reproduction and limitations](RELAY.md) · [Recorded states](relay-report.json)
+
 ## The handoff
 
 The customer is owed $80 on the original card. A $50 receipt has settled. A second $30 receipt is pending. In the recorded run, Qwen proposed another payment. Then Qwen exited, the operator revoked authority, and SmolLM2 proposed closing the case. The receiver rejected both proposals. Only the original receipt settling completed the obligation.
