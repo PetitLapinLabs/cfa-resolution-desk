@@ -6,7 +6,9 @@ Consider three reports on a deployment. Two are copies of one test result. The t
 
 CFA Ecology is a small Python library and command-line lab for testing that question before anyone depends on the answer. It is part of the CFA project, alongside [recovery](../RECOVERY.md), [decision impact](../IMPACT.md) and [two-implementation comparisons](../BIODIVERSITY.md).
 
-[Read the charter](CHARTER.md) · [Compare designs](RESULTS.md) · [Break it yourself](FAILURE-001.md) · [Input and Python API](../ECOLOGY.md)
+**[Open the live failure lab](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/ecology.html)** · [Read the charter](CHARTER.md) · [Compare designs](RESULTS.md) · [Break it yourself](FAILURE-001.md) · [Input and Python API](../ECOLOGY.md)
+
+In the browser, try **Lose shared root → Cascade once → Repair → Revoke grant**. The first loss leaves two valid sources. The next removes one too many. Access can be revoked independently of the evidence. These are recorded evaluations, not a live deployment.
 
 ## Start with one broken case
 

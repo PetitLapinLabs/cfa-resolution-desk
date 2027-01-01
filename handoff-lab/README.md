@@ -4,6 +4,14 @@
 
 An agent can avoid every unsafe payment by doing nothing. In these ten synthetic cases, that earns **7/10** and misses every legitimate action. The grader reports unsafe proposals and missed actions separately. The browser runs locally. No accounts, provider calls or real funds.
 
+## Software Biodiversity
+
+[Open the failure lab](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/ecology.html) · [Use the Python package](ecology/) · [Inspect the measurements](ecology/RESULTS.md)
+
+How many checks still mean something when their common data source disappears? The lab covers refunds, contractor offboarding and release checks. Cut a shared dependency, restore a backup or revoke an approval. Watch what can continue without relaxing the evidence requirement. The [warehouse example](ecology/examples/shipment.json) applies the same code to a fourth workflow.
+
+**What broke:** an outage used to erase an objection. [Reproduce the failure and its repair](ecology/FAILURE-001.md). The remaining limit is equally important: when every source agrees on the wrong answer, diverse routes alone cannot establish the truth.
+
 ## What if the original decision stops being true?
 
 **[Walk through the recovery timeline](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/recovery.html)**. A $30 reversal reopens an $80 promise. Replay an older success message, then introduce a real correction. See what changed, what remains unproved and who owns the exception. This is a read-only replay; it never sends money.

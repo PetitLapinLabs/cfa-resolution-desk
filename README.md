@@ -6,6 +6,14 @@ When an agent disappears after promising a customer a refund, check the receipts
 
 Open dist/index.html directly in a JavaScript-enabled browser. Copy just that file to use it offline. On Android use a browser that permits local HTML scripts. Some file previewers disable scripts, storage or downloads. No server, accounts, dependencies or internet access are needed.
 
+## Software Biodiversity
+
+[Open the failure lab](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/ecology.html) · [Use the Python package](handoff-lab/ecology/) · [Inspect the measurements](handoff-lab/ecology/RESULTS.md)
+
+How many checks still mean something when their common data source disappears? The lab covers refunds, contractor offboarding and release checks. Cut a shared dependency, restore a backup or revoke an approval. Watch what can continue without relaxing the evidence requirement. The [warehouse example](handoff-lab/ecology/examples/shipment.json) applies the same code to a fourth workflow.
+
+**What broke:** an outage used to erase an objection. [Reproduce the failure and its repair](handoff-lab/ecology/FAILURE-001.md). The remaining limit is equally important: when every source agrees on the wrong answer, diverse routes alone cannot establish the truth.
+
 ## What happens when the worker dies?
 
 [Try the ten-case blind challenge](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/challenge.html) or [replay the two-model handoff](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/). A model can score 7/10 by holding everything and still miss every legitimate action. Grade unsafe proposals and missed actions separately.
