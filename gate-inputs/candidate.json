@@ -1,0 +1,155 @@
+{
+  "manifest": {
+    "tenant": "PetitLapinLabs",
+    "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+    "domain": "source_preview",
+    "channels": {
+      "win-test": "win",
+      "linux-test": "linux"
+    },
+    "dependencies": {
+      "win": [
+        "windows-host"
+      ],
+      "windows-host": [],
+      "linux": [
+        "linux-host"
+      ],
+      "linux-host": []
+    },
+    "facts": [
+      {
+        "id": "tested_bytes",
+        "expected": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a:2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711:847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472:490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248:0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426:eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a",
+        "sources": [
+          "win",
+          "linux"
+        ]
+      },
+      {
+        "id": "suite_passed",
+        "expected": true,
+        "sources": [
+          "win",
+          "linux"
+        ]
+      },
+      {
+        "id": "topology_agrees",
+        "expected": true,
+        "sources": [
+          "win",
+          "linux"
+        ]
+      },
+      {
+        "id": "outcomes_agree",
+        "expected": true,
+        "sources": [
+          "win",
+          "linux"
+        ]
+      }
+    ],
+    "max_age": 1800,
+    "authority": {
+      "epoch": 1,
+      "granted": true
+    }
+  },
+  "context": {
+    "as_of": 1798785501,
+    "proposal_epoch": 1,
+    "unavailable": []
+  },
+  "observations": [
+    {
+      "channel": "win-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "tested_bytes",
+        "value": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a:2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711:847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472:490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248:0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426:eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a",
+        "revision": 1,
+        "observed_at": 1798784800
+      }
+    },
+    {
+      "channel": "win-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "suite_passed",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798784800
+      }
+    },
+    {
+      "channel": "win-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "topology_agrees",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798784800
+      }
+    },
+    {
+      "channel": "win-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "outcomes_agree",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798784800
+      }
+    },
+    {
+      "channel": "linux-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "tested_bytes",
+        "value": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a:2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711:847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472:490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248:0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426:eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a",
+        "revision": 1,
+        "observed_at": 1798785400
+      }
+    },
+    {
+      "channel": "linux-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "suite_passed",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798785400
+      }
+    },
+    {
+      "channel": "linux-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "topology_agrees",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798785400
+      }
+    },
+    {
+      "channel": "linux-test",
+      "payload": {
+        "tenant": "PetitLapinLabs",
+        "work_id": "ecology-847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "fact": "outcomes_agree",
+        "value": true,
+        "revision": 1,
+        "observed_at": 1798785400
+      }
+    }
+  ]
+}

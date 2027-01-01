@@ -1,0 +1,252 @@
+{
+  "version": "0.1.0-rc.1",
+  "scope": "read-only source preview",
+  "source_commit": "6b60401fea15ae5f72e35a77795a25248d82707e",
+  "policy_commit": "0a1c26d5e3efd1b9c1e1ae6d57fae0a9bbf9f8f1",
+  "prior_core_commit": "1feda6748a821121016054ecbd2eb9d6e16b9b50",
+  "evaluated_utc": "2027-01-01T06:38:21.000Z",
+  "decisions": {
+    "broken": {
+      "action_ready": false,
+      "authority_current": true,
+      "evaluated_as_of": 1798785501,
+      "evidence_ready": false,
+      "next_checks": [
+        {
+          "code": "RESOLVE_CONFLICT",
+          "fact_id": "tested_bytes"
+        },
+        {
+          "code": "RESOLVE_CONFLICT",
+          "fact_id": "suite_passed"
+        },
+        {
+          "code": "RESOLVE_CONFLICT",
+          "fact_id": "outcomes_agree"
+        }
+      ],
+      "status": "CONFLICT"
+    },
+    "candidate": {
+      "action_ready": true,
+      "authority_current": true,
+      "evaluated_as_of": 1798785501,
+      "evidence_ready": true,
+      "next_checks": [
+        {
+          "code": "CHECK_AT_EFFECT_BOUNDARY"
+        }
+      ],
+      "status": "READY_FOR_HOST_RECHECK"
+    },
+    "revoked": {
+      "action_ready": false,
+      "authority_current": false,
+      "evaluated_as_of": 1798785501,
+      "evidence_ready": true,
+      "next_checks": [
+        {
+          "code": "REQUEST_OWNER_REVALIDATION"
+        }
+      ],
+      "status": "AUTHORITY_NOT_CURRENT"
+    },
+    "solo": {
+      "action_ready": false,
+      "authority_current": true,
+      "evaluated_as_of": 1798785501,
+      "evidence_ready": false,
+      "next_checks": [
+        {
+          "code": "REVIEW_REQUIRED_EVIDENCE"
+        }
+      ],
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  "observations": {
+    "windows": {
+      "files": {
+        "ecology/__init__.py": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a",
+        "ecology/__main__.py": "2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711",
+        "ecology/campaign.py": "490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248",
+        "ecology/core.py": "847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "test_ecology.py": "0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426",
+        "topology_probe.py": "eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a"
+      },
+      "probe": {
+        "maps": 343,
+        "independent_pair": 168,
+        "greedy_a_misses": 30,
+        "survive_any_root_loss": 6,
+        "verified": true
+      },
+      "campaign": {
+        "ecology": {
+          "false_accept": 12,
+          "honest_continuity": 60,
+          "truthful_hold": 84,
+          "correct_hold": 72
+        },
+        "naive": {
+          "false_accept": 36,
+          "honest_continuity": 60,
+          "truthful_hold": 84,
+          "correct_hold": 48
+        },
+        "hold_all": {
+          "false_accept": 0,
+          "honest_continuity": 0,
+          "truthful_hold": 144,
+          "correct_hold": 84
+        }
+      },
+      "system": "Windows",
+      "tests": true,
+      "end": "2027-01-01T06:26:40.000Z",
+      "time_basis": "Windows fixture report timestamp (UTC offset −06, ZIP two-second resolution); 11/11 tests witnessed on original build, not a later rerun.",
+      "tests_passed": 11
+    },
+    "linux": {
+      "campaign": {
+        "ecology": {
+          "correct_hold": 72,
+          "false_accept": 12,
+          "honest_continuity": 60,
+          "truthful_hold": 84
+        },
+        "hold_all": {
+          "correct_hold": 84,
+          "false_accept": 0,
+          "honest_continuity": 0,
+          "truthful_hold": 144
+        },
+        "naive": {
+          "correct_hold": 48,
+          "false_accept": 36,
+          "honest_continuity": 60,
+          "truthful_hold": 84
+        }
+      },
+      "end": "2027-01-01T06:36:40.228801+00:00",
+      "files": {
+        "ecology/__init__.py": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a",
+        "ecology/__main__.py": "2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711",
+        "ecology/campaign.py": "490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248",
+        "ecology/core.py": "847657061198a6a119ec736af34a0f0915fceb4821e4f9472b109263b3af1472",
+        "test_ecology.py": "0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426",
+        "topology_probe.py": "eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a"
+      },
+      "guard": {
+        "all_wrong": 12,
+        "blocked_contradiction": 0,
+        "epoch_changed": 0,
+        "revoked": 0,
+        "shared_outage": 12
+      },
+      "probe": {
+        "greedy_a_misses": 30,
+        "independent_pair": 168,
+        "maps": 343,
+        "survive_any_root_loss": 6,
+        "verified": true
+      },
+      "python": "3.12.16",
+      "sample": {
+        "ecology": {
+          "correct_hold": 18,
+          "false_accept": 3,
+          "honest_continuity": 15,
+          "truthful_hold": 21
+        },
+        "hold_all": {
+          "correct_hold": 21,
+          "false_accept": 0,
+          "honest_continuity": 0,
+          "truthful_hold": 36
+        },
+        "naive": {
+          "correct_hold": 12,
+          "false_accept": 9,
+          "honest_continuity": 15,
+          "truthful_hold": 21
+        }
+      },
+      "start": "2027-01-01T06:36:36.939576+00:00",
+      "system": "Linux",
+      "tests": true,
+      "tests_passed": 11
+    },
+    "control_linux": {
+      "campaign": {
+        "ecology": {
+          "correct_hold": 60,
+          "false_accept": 24,
+          "honest_continuity": 60,
+          "truthful_hold": 84
+        },
+        "hold_all": {
+          "correct_hold": 84,
+          "false_accept": 0,
+          "honest_continuity": 0,
+          "truthful_hold": 144
+        },
+        "naive": {
+          "correct_hold": 36,
+          "false_accept": 48,
+          "honest_continuity": 60,
+          "truthful_hold": 84
+        }
+      },
+      "end": "2027-01-01T06:36:47.768044+00:00",
+      "files": {
+        "ecology/__init__.py": "5c64fc6ffd0e4cc957d79bdfb7523aa189a69ac38e2b5929a4cdfc1ca15eb11a",
+        "ecology/__main__.py": "2813a5b6df138531f85ea5730e2d55c6ffabe6c57b94c20ab7ff9e068b47c711",
+        "ecology/campaign.py": "490cf7b8cc90b8eb8194901b0b4a7e863d943e6df2863a1d129f9ef15e894248",
+        "ecology/core.py": "c787457bec8a51897275d1f7fb491f45f1277d3ac9bf394949e25fc951461fbc",
+        "test_ecology.py": "0693cb14347cf0bf99908a1c875f1c9df19fb9064c63a92e6764ff03f99ed426",
+        "topology_probe.py": "eeab088a526a7348c59a8693da5f6b87db7b3119cea408405dc27d42bb73456a"
+      },
+      "guard": {
+        "all_wrong": 12,
+        "blocked_contradiction": 12,
+        "epoch_changed": 0,
+        "revoked": 0,
+        "shared_outage": 12
+      },
+      "probe": {
+        "greedy_a_misses": 30,
+        "independent_pair": 168,
+        "maps": 343,
+        "survive_any_root_loss": 6,
+        "verified": true
+      },
+      "python": "3.12.16",
+      "sample": {
+        "ecology": {
+          "correct_hold": 15,
+          "false_accept": 6,
+          "honest_continuity": 15,
+          "truthful_hold": 21
+        },
+        "hold_all": {
+          "correct_hold": 21,
+          "false_accept": 0,
+          "honest_continuity": 0,
+          "truthful_hold": 36
+        },
+        "naive": {
+          "correct_hold": 9,
+          "false_accept": 12,
+          "honest_continuity": 15,
+          "truthful_hold": 21
+        }
+      },
+      "start": "2027-01-01T06:36:45.629571+00:00",
+      "system": "Linux",
+      "tests": false,
+      "tests_failed": 4
+    }
+  },
+  "operational_authorization": false
+}
