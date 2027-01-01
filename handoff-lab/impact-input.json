@@ -1,0 +1,357 @@
+{
+  "as_of": 100,
+  "decisions": [
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D1",
+      "obligation": "Disable account",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ],
+        [
+          {
+            "id": "independent",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D2",
+      "obligation": "Revoke access",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D1",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D3",
+      "obligation": "Close account ticket",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D2",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D4",
+      "obligation": "Close access ticket",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "missing",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D5",
+      "obligation": "Verify equipment",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D7",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D6",
+      "obligation": "Confirm exit",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D6",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D7",
+      "obligation": "Approve exit",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "old",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D8",
+      "obligation": "Verify badge",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": false,
+      "id": "D9",
+      "obligation": "Notify manager",
+      "owner": "offboarding",
+      "tenant": "T1"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D1",
+      "obligation": "Disable account",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ],
+        [
+          {
+            "id": "independent",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D2",
+      "obligation": "Revoke access",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D1",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D3",
+      "obligation": "Close account ticket",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D2",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D4",
+      "obligation": "Close access ticket",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "missing",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D5",
+      "obligation": "Verify equipment",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D7",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D6",
+      "obligation": "Confirm exit",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "D6",
+            "kind": "decision"
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D7",
+      "obligation": "Approve exit",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "old",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": true,
+      "id": "D8",
+      "obligation": "Verify badge",
+      "owner": "offboarding",
+      "tenant": "T2"
+    },
+    {
+      "alternatives": [
+        [
+          {
+            "id": "report",
+            "kind": "proof",
+            "version": 1
+          }
+        ]
+      ],
+      "closed": false,
+      "id": "D9",
+      "obligation": "Notify manager",
+      "owner": "offboarding",
+      "tenant": "T2"
+    }
+  ],
+  "invalidate": [
+    {
+      "id": "report",
+      "tenant": "T1",
+      "version": 1
+    }
+  ],
+  "proofs": [
+    {
+      "id": "report",
+      "max_age": 10,
+      "observed_at": 90,
+      "tenant": "T1",
+      "valid": true,
+      "version": 1
+    },
+    {
+      "id": "independent",
+      "max_age": 10,
+      "observed_at": 99,
+      "tenant": "T1",
+      "valid": true,
+      "version": 1
+    },
+    {
+      "id": "old",
+      "max_age": 10,
+      "observed_at": 70,
+      "tenant": "T1",
+      "valid": true,
+      "version": 1
+    },
+    {
+      "id": "report",
+      "max_age": 10,
+      "observed_at": 90,
+      "tenant": "T2",
+      "valid": true,
+      "version": 1
+    },
+    {
+      "id": "independent",
+      "max_age": 10,
+      "observed_at": 99,
+      "tenant": "T2",
+      "valid": true,
+      "version": 1
+    },
+    {
+      "id": "old",
+      "max_age": 10,
+      "observed_at": 70,
+      "tenant": "T2",
+      "valid": true,
+      "version": 1
+    }
+  ],
+  "schema": "cfa.impact.input/v1"
+}
