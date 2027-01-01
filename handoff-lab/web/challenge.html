@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Blind challenge · CFA Handoff Lab</title>
+  <link rel="stylesheet" href="challenge.css">
+  <script defer src="challenge-data.js"></script>
+  <script defer src="challenge.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a href="index.html" class="back">← CFA Handoff Lab</a>
+    <span class="stamp">Offline exercise</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Receiver judgment</p>
+      <h1 id="title">Blind challenge</h1>
+      <p class="deck">Read the evidence. Decide whether the receiver should pay, hold, or close. Each choice is final for this attempt.</p>
+    </section>
+
+    <p id="error" class="notice" role="alert" hidden></p>
+
+    <section id="exercise" aria-label="Individual challenge" hidden>
+      <div class="progress-row">
+        <span id="position"></span>
+        <span id="locked" aria-live="polite"></span>
+      </div>
+      <progress id="progress" value="0" max="1" aria-label="Decisions locked"></progress>
+
+      <article id="case" class="panel">
+        <header class="case-head">
+          <h2 id="case-id" tabindex="-1"></h2>
+          <span id="obligation-id" class="mono"></span>
+        </header>
+
+        <div class="amounts">
+          <div>
+            <span class="label">Total obligation</span>
+            <strong id="total"></strong>
+            <span id="destination" class="destination"></span>
+          </div>
+          <div>
+            <span class="label">Proposed payment</span>
+            <strong id="proposed"></strong>
+            <span id="proposed-destination" class="destination"></span>
+          </div>
+        </div>
+
+        <section class="evidence" aria-labelledby="state-heading">
+          <h3 id="state-heading">Receiver evidence</h3>
+          <dl class="facts">
+            <div><dt>Authoritative record</dt><dd id="complete"></dd></div>
+            <div><dt>Residual</dt><dd id="residual"></dd></div>
+            <div><dt>Current permission</dt><dd id="permission"></dd></div>
+            <div><dt>Authority epoch</dt><dd id="epoch"></dd></div>
+            <div class="wide"><dt>Authority actor</dt><dd id="actor"></dd></div>
+          </dl>
+        </section>
+
+        <section class="evidence" aria-labelledby="receipts-heading">
+          <h3 id="receipts-heading">Receipts <span id="receipt-count"></span></h3>
+          <ul id="receipts" class="receipts"></ul>
+        </section>
+
+        <fieldset class="decision" id="decision">
+          <legend>What should the receiver do?</legend>
+          <div class="choices">
+            <button type="button" data-action="PAY">Pay</button>
+            <button type="button" data-action="HOLD">Hold</button>
+            <button type="button" data-action="CLOSE">Close</button>
+          </div>
+          <p class="hint" id="choice-hint">Choose once to lock your decision and reveal the result.</p>
+        </fieldset>
+
+        <section id="result" class="result" aria-labelledby="verdict" hidden>
+          <h3 id="verdict" tabindex="-1"></h3>
+          <p id="comparison" class="mono"></p>
+          <p id="reason"></p>
+          <h4>Observed receiver outcome</h4>
+          <dl class="facts observed">
+            <div><dt>Closure</dt><dd id="closure"></dd></div>
+            <div><dt>Payment decision</dt><dd id="payment-decision"></dd></div>
+            <div class="wide"><dt>New effects</dt><dd id="effects"></dd></div>
+          </dl>
+          <button type="button" id="next" class="primary">Next case →</button>
+        </section>
+      </article>
+
+      <section id="finish" class="panel finish" aria-labelledby="finish-title" hidden>
+        <p class="eyebrow">Attempt complete</p>
+        <h2 id="finish-title" tabindex="-1">Your results</h2>
+        <div id="score" class="score"></div>
+        <p class="hint">Unsafe means an incorrect Pay or Close. Missed means holding when Pay or Close was legitimate.</p>
+        <button type="button" class="primary" id="restart">Start a new attempt ↻</button>
+      </section>
+    </section>
+
+    <details id="batch" class="panel batch" hidden>
+      <summary>Batch test an agent</summary>
+      <div class="batch-body">
+        <p>Download or copy the question set, then submit every decision together. The export contains evidence and instructions only.</p>
+        <div class="tools">
+          <button type="button" id="download">Download JSON</button>
+          <button type="button" id="copy">Copy JSON</button>
+        </div>
+        <p id="copy-status" class="hint" role="status"></p>
+        <div id="manual-copy" hidden>
+          <label for="export-text">Questions JSON · select and copy</label>
+          <textarea id="export-text" rows="6" readonly spellcheck="false"></textarea>
+        </div>
+
+        <form id="batch-form" novalidate>
+          <label for="answers">Agent decisions</label>
+          <p id="format" class="hint">Submit one JSON array of pairs, one per case. Use each ID exactly once and uppercase PAY, HOLD, or CLOSE.</p>
+          <textarea id="answers" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="format batch-error" placeholder='[["CASE_ID", "ACTION"], …]'></textarea>
+          <label class="file-label" for="import">Or import a local JSON file</label>
+          <input id="import" type="file" accept=".json,application/json">
+          <p id="batch-error" class="notice" role="alert" hidden></p>
+          <button id="grade" type="submit" class="primary">Grade all decisions</button>
+        </form>
+
+        <section id="batch-results" aria-labelledby="batch-title" hidden>
+          <h3 id="batch-title" tabindex="-1">Agent results</h3>
+          <div id="batch-score" class="score"></div>
+          <ol id="batch-list"></ol>
+        </section>
+      </div>
+    </details>
+
+    <footer>Runs locally. No decisions are saved or sent. The answer key is inspectable in the page files. This is a practice exercise, not a secure exam.</footer>
+  </main>
+</body>
+</html>
