@@ -8,6 +8,8 @@ Open dist/index.html directly in a JavaScript-enabled browser. Copy just that fi
 
 ## Software Biodiversity
 
+[Source preview v0.1.0-rc.1](https://github.com/PetitLapinLabs/cfa-resolution-desk/tree/107502c56e15efd9d751d52ded29a8d8de6c8361) · [Agent tool](handoff-lab/MCP-ADVISORY.md) · [Duplicate review exercise](handoff-lab/ecology/REVIEW-ONCE.md)
+
 [Open the failure lab](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/ecology.html) · [Use the Python package](handoff-lab/ecology/) · [Inspect the measurements](handoff-lab/ecology/RESULTS.md)
 
 How many checks still mean something when their common data source disappears? The lab covers refunds, contractor offboarding and release checks. Cut a shared dependency, restore a backup or revoke an approval. Watch what can continue without relaxing the evidence requirement. The [warehouse example](handoff-lab/ecology/examples/shipment.json) applies the same code to a fourth workflow.
