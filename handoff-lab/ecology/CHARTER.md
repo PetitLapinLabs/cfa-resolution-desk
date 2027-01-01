@@ -29,6 +29,8 @@ These are research requirements. A simulated outage does not establish that a re
 
 **Report both sides.** Count unsafe accepts *and* valid work unnecessarily stopped. Include the always-hold control. Measure the worst shared loss, not just average success. Separate synthetic results from field evidence. No automatic promotion of a winner into production.
 
+[First finite test: remove an upstream root across 343 possible designs.](ROOT-LOSS.md)
+
 ## Four ways to fool the experiment
 
 - **Copies masquerading as variety.** Distinct API names, models or runtime processes can share a database, operator or cached export.
@@ -41,6 +43,7 @@ These are research requirements. A simulated outage does not establish that a re
 - [Elmqvist et al., response diversity](https://esajournals.onlinelibrary.wiley.com/doi/10.1890/1540-9295%282003%29001%5B0488%3ARDECAR%5D2.0.CO%3B2) motivates the question: can different contributors maintain a shared function under different disturbances?
 - [Knight and Leveson](https://people.cs.rutgers.edu/~uli/cs673/papers/EvaluationMultiVersionProgramming86.pdf) tested separately developed versions and observed shared failures. Variety alone cannot establish independence.
 - [INDaaS, OSDI 2014](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/zhai) already examined hidden dependencies across infrastructure. The open question here is whether a particular **business claim** is still supported and what an agent may do about it.
+- [CloudCanary, NSDI 2020](https://www.usenix.org/conference/nsdi20/presentation/zhai) already diagnoses correlated infrastructure failures and proposes repairs. Test any proposed replacement against the same evidence and authority constraints before calling it a recovery.
 - [AWS on static stability](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html) informs our preference for usable paths provisioned before a failure.
 - [Schneier and Fridman at 08:52](https://youtu.be/NljjYWP_4g0?t=532) discuss software monocultures and variation. Our experiments are our own, not endorsements by these authors.
 
