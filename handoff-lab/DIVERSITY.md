@@ -4,6 +4,8 @@ Give two workers the same stale export. One reconstructs the ledger in Python. T
 
 **No.** Two computations on one source are useful cross-checks of the computation. They are still one witness to the state of the outside world.
 
+[Run the Python and SQL comparison](BIODIVERSITY.md) · [Trace the impact of a withdrawn report](IMPACT.md)
+
 ## Three separate kinds of diversity
 
 | Change | What the experiment can test | What it cannot establish |

@@ -1,0 +1,54 @@
+{
+  "cli": true,
+  "fixture_stages": 15,
+  "full_permutations": 120,
+  "hidden_feed_confirmed": [
+    8000,
+    5000
+  ],
+  "missing_claim_runs": 48,
+  "missing_correction_permutations": 24,
+  "ok": true,
+  "provenance": {
+    "matching": {
+      "distinct_sources": 2,
+      "fresh_sources": 2,
+      "reason": [
+        "FRESH_MATCH"
+      ],
+      "verdict": "CORROBORATED"
+    },
+    "missing": {
+      "distinct_sources": 1,
+      "fresh_sources": 1,
+      "reason": [
+        "MISSING_SOURCE"
+      ],
+      "verdict": "REVIEW"
+    },
+    "repeated": {
+      "distinct_sources": 1,
+      "fresh_sources": 1,
+      "reason": [
+        "MISSING_SOURCE"
+      ],
+      "verdict": "REVIEW"
+    },
+    "reversal": {
+      "distinct_sources": 2,
+      "fresh_sources": 2,
+      "reason": [
+        "CONTRADICTION"
+      ],
+      "verdict": "REVIEW"
+    },
+    "shared_old": {
+      "distinct_sources": 1,
+      "fresh_sources": 1,
+      "reason": [
+        "MISSING_SOURCE"
+      ],
+      "verdict": "REVIEW"
+    }
+  }
+}
