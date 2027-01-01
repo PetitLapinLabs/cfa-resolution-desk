@@ -1,0 +1,432 @@
+{
+  "cost_per_verified_resolution": null,
+  "noisy": {
+    "counts": {
+      "OPEN": 2,
+      "LINK": 0,
+      "UPDATE": 0,
+      "ESCALATE": 4,
+      "RECHECK": 4
+    },
+    "proposed_notices": 6,
+    "decisions": [
+      {
+        "row": 1,
+        "disposition": "OPEN",
+        "reason": "EVERY_NEGATIVE",
+        "id": "same-retry",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 2,
+        "disposition": "OPEN",
+        "reason": "EVERY_NEGATIVE",
+        "id": "new-failure",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 3,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-not-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 4,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 5,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-incomplete",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 6,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "ack-before",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 7,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 8,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 9,
+        "disposition": "ESCALATE",
+        "reason": "REVOKED"
+      },
+      {
+        "row": 10,
+        "disposition": "ESCALATE",
+        "reason": "AUTHORITY_CHANGED"
+      }
+    ]
+  },
+  "competent": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 2,
+      "UPDATE": 0,
+      "ESCALATE": 4,
+      "RECHECK": 4
+    },
+    "proposed_notices": 4,
+    "decisions": [
+      {
+        "row": 1,
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED",
+        "id": "same-retry",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 2,
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED",
+        "id": "new-failure",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 3,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-not-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 4,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 5,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-incomplete",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 6,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "ack-before",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 7,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 8,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 9,
+        "disposition": "ESCALATE",
+        "reason": "REVOKED"
+      },
+      {
+        "row": 10,
+        "disposition": "ESCALATE",
+        "reason": "AUTHORITY_CHANGED"
+      }
+    ]
+  },
+  "native": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 1,
+      "UPDATE": 0,
+      "ESCALATE": 7,
+      "RECHECK": 2
+    },
+    "proposed_notices": 7,
+    "decisions": [
+      {
+        "row": 1,
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED",
+        "id": "same-retry",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 2,
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 3,
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 4,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 5,
+        "disposition": "ESCALATE",
+        "reason": "AUDIT_GAP"
+      },
+      {
+        "row": 6,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "ack-before",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 7,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 8,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 9,
+        "disposition": "ESCALATE",
+        "reason": "REVOKED"
+      },
+      {
+        "row": 10,
+        "disposition": "ESCALATE",
+        "reason": "AUTHORITY_CHANGED"
+      }
+    ]
+  },
+  "intervention": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 1,
+      "UPDATE": 0,
+      "ESCALATE": 7,
+      "RECHECK": 2
+    },
+    "proposed_notices": 7,
+    "decisions": [
+      {
+        "row": 1,
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED",
+        "id": "same-retry",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 2,
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 3,
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 4,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "green-reviewed",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 5,
+        "disposition": "ESCALATE",
+        "reason": "AUDIT_GAP"
+      },
+      {
+        "row": 6,
+        "disposition": "RECHECK",
+        "reason": "CURRENT_POSITIVE",
+        "id": "ack-before",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 7,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 8,
+        "disposition": "ESCALATE",
+        "reason": "INVALID_ACK"
+      },
+      {
+        "row": 9,
+        "disposition": "ESCALATE",
+        "reason": "REVOKED"
+      },
+      {
+        "row": 10,
+        "disposition": "ESCALATE",
+        "reason": "AUTHORITY_CHANGED"
+      }
+    ]
+  },
+  "notice_comparison": "tie"
+}

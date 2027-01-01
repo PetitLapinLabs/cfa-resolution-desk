@@ -12,21 +12,48 @@
     "decisions": [
       {
         "row": 1,
-        "id": "17",
         "disposition": "OPEN",
-        "reason": "EVERY_NEGATIVE"
+        "reason": "EVERY_NEGATIVE",
+        "id": "17",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       },
       {
         "row": 2,
-        "id": "18",
         "disposition": "OPEN",
-        "reason": "EVERY_NEGATIVE"
+        "reason": "EVERY_NEGATIVE",
+        "id": "18",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       },
       {
         "row": 3,
-        "id": "19",
         "disposition": "OPEN",
-        "reason": "EVERY_NEGATIVE"
+        "reason": "EVERY_NEGATIVE",
+        "id": "19",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       }
     ]
   },
@@ -42,21 +69,85 @@
     "decisions": [
       {
         "row": 1,
-        "id": "17",
         "disposition": "LINK",
-        "reason": "ACK_UNCHANGED"
+        "reason": "ACK_UNCHANGED",
+        "id": "17",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       },
       {
         "row": 2,
-        "id": "18",
         "disposition": "LINK",
-        "reason": "ACK_UNCHANGED"
+        "reason": "ACK_UNCHANGED",
+        "id": "18",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       },
       {
         "row": 3,
-        "id": "19",
         "disposition": "LINK",
-        "reason": "ACK_UNCHANGED"
+        "reason": "ACK_UNCHANGED",
+        "id": "19",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      }
+    ]
+  },
+  "native": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 1,
+      "UPDATE": 0,
+      "ESCALATE": 2,
+      "RECHECK": 0
+    },
+    "proposed_notices": 2,
+    "decisions": [
+      {
+        "row": 1,
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED",
+        "id": "17",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
+      },
+      {
+        "row": 2,
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 3,
+        "disposition": "ESCALATE",
+        "reason": "AUDIT_GAP"
       }
     ]
   },
@@ -72,23 +163,30 @@
     "decisions": [
       {
         "row": 1,
-        "id": "17",
         "disposition": "LINK",
-        "reason": "ACK_UNCHANGED"
+        "reason": "ACK_UNCHANGED",
+        "id": "17",
+        "ticket_ref": {
+          "scope": {
+            "tenant": "B",
+            "domain": "release",
+            "work": "42",
+            "obligation": "test"
+          },
+          "ticket": "B2"
+        }
       },
       {
         "row": 2,
-        "id": "18",
         "disposition": "ESCALATE",
         "reason": "UNREVIEWED_OBJECTION"
       },
       {
         "row": 3,
-        "id": "19",
         "disposition": "ESCALATE",
         "reason": "AUDIT_GAP"
       }
     ]
   },
-  "notice_comparison": "+2 vs competent"
+  "notice_comparison": "tie"
 }

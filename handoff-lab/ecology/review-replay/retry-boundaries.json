@@ -1,0 +1,636 @@
+[
+  {
+    "id": "same-retry",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "X1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "negative",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "new-failure",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "X1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "negative",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "independent_failure",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "green-not-reviewed",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "independent_failure",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "green-reviewed",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "independent_failure",
+          "reviewed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "green-incomplete",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": false,
+      "events": []
+    }
+  },
+  {
+    "id": "ack-before",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 146,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ack-at",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 145,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ack-after",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 144,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "grant-withdrawn",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 7,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "withdrawn"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-changed",
+    "now": 160,
+    "scope": {
+      "tenant": "B",
+      "domain": "release",
+      "work": "42",
+      "obligation": "test"
+    },
+    "current": {
+      "state": "Z1",
+      "epoch": 8,
+      "due": 180,
+      "verdict": "positive",
+      "grant": "valid"
+    },
+    "mandatory": false,
+    "ticket": {
+      "id": "B2",
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "open": true,
+      "ack": {
+        "ticket": "B2",
+        "scope": {
+          "tenant": "B",
+          "domain": "release",
+          "work": "42",
+          "obligation": "test"
+        },
+        "at": 145,
+        "snapshot": {
+          "state": "X1",
+          "epoch": 7,
+          "due": 180,
+          "verdict": "negative",
+          "grant": "valid"
+        }
+      }
+    },
+    "audit": {
+      "scope": {
+        "tenant": "B",
+        "domain": "release",
+        "work": "42",
+        "obligation": "test"
+      },
+      "ticket": "B2",
+      "start": 145,
+      "end": 160,
+      "complete": true,
+      "events": [
+        {
+          "at": 150,
+          "kind": "cosmetic_duplicate",
+          "reviewed": false
+        }
+      ]
+    }
+  }
+]

@@ -1,43 +1,70 @@
-# Three histories. One ticket.
+# A green retry doesn't tell you what was reviewed
 
-**A worker disappears. The replacement sees the same open exception. Should it interrupt the reviewer again?**
+**An agent hands off a release ticket. The tests now pass. Is anyone still owed a review?**
 
-All three records in [the sample](three-histories.json) show the same current finding and the same acknowledgment. Only the intervening history changes.
+A ticket acknowledgement, an owner's decision on a failed check and a current grant are three different things. This offline command proposes the next review step. It never approves a release.
 
-| Record | What the owner can establish | Snapshot only | With history |
-| --- | --- | --- | --- |
-| 17 | Another copy of the same finding | LINK | LINK |
-| 18 | A different test failed and nobody reviewed it | LINK | ESCALATE |
-| 19 | The record of what happened is incomplete | LINK | ESCALATE |
+## Run it locally
 
-The distinction in 19 matters. Missing evidence is a reason to check, not proof that a second test failed. These are three alternative histories, not three chronological events.
-
-## Reproduce
-
-From this directory, with Python 3.13 and no dependencies:
+Python 3.13, standard library only. From this directory:
 
 ```console
 python -B review_once.py --input three-histories.json
+python -B review_once.py --input retry-boundaries.json
 python -B review_once.py --demo
 python -B -m unittest -v test_review_once
 ```
 
-Compare the first command's parsed JSON with [the observed result](three-histories.expected.json). The demo starts with the [16 night-shift requests](../night-shift.md) and adds the three alternatives above. The tests check all 19 decisions under each policy, as well as malformed records and cross-scope acknowledgments.
+Compare the first two commands as parsed JSON with the [three-history result](three-histories.expected.json) and [retry result](retry-boundaries.expected.json). The second fixture is a separate regression set, not ten more independent field observations.
 
-| Proposed notices | Original 16 | Three alternatives | Combined |
+## Start with three histories
+
+All [three requests](three-histories.json) have the same current finding and the same acknowledgement. They are alternative histories, not a sequence.
+
+| Record | Between the acknowledgement and now | Snapshot only | Full history |
+| --- | --- | --- | --- |
+| 17 | Another copy of the finding | LINK | LINK |
+| 18 | A different test failed and nobody reviewed it | LINK | ESCALATE |
+| 19 | The record is incomplete | LINK | ESCALATE |
+
+In 19 the gap warrants investigation. It does not prove a test failed.
+
+## Then move the deadline
+
+The [ten retry cases](retry-boundaries.json) vary one decision at a time. In rows 6–8 the new deadline is 180 and the original acknowledgement was at minute 145. Extending the deadline must not retroactively validate a late acknowledgement.
+
+| Rows | Host evidence | Expected action |
+| --- | --- | --- |
+| 1 / 2 | Duplicate vs. unreviewed distinct failure, still red | LINK / ESCALATE |
+| 3 / 4 | Green after failure, owner review absent vs. confirmed | ESCALATE / RECHECK |
+| 5 | Green, history incomplete | ESCALATE |
+| 6 | Old deadline 146 | RECHECK |
+| 7 / 8 | Old deadline 145 or 144 | ESCALATE / ESCALATE |
+| 9 / 10 | Grant withdrawn or authority epoch changed | ESCALATE / ESCALATE |
+
+The [previous revision](https://github.com/PetitLapinLabs/cfa-resolution-desk/tree/165ccf0a806afd35aa3d0f55cb6a344b456592c2/handoff-lab/ecology/review-replay) returned RECHECK on rows 7 and 8. V2 returns ESCALATE with `INVALID_ACK`. Neither result is permission to ship. Host software must make a fresh authorization decision.
+
+## Compare fairly
+
+The built-in demo covers [16 night-shift requests](../night-shift.md) plus the three histories. A notice is OPEN, UPDATE or ESCALATE. The last column counts required notices that a policy instead routes to LINK or RECHECK, using fixed expectations, not model judgement.
+
+| Policy | First 16 notices | All 19 notices | Missed notices |
 | --- | ---: | ---: | ---: |
-| Notify for every negative | 14 | 3 | 17 |
-| State and priority only (`competent`) | 10 | 0 | 10 |
-| State, priority and interval checks (`intervention`) | 10 | 2 | 12 |
+| Notify on every negative | 14 | 17 | 0 |
+| Snapshot only (`competent`) | 10 | 10 | 2 |
+| Fully informed reference (`native`) | 10 | 12 | 0 |
+| CFA (`intervention`) | 10 | 12 | 0 |
 
-**No savings over a competent queue were demonstrated.** The two extra notices are intentional. These policies share code. This compares information and rules, not competing products. A native queue supplied the same complete history may match every decision. Cost per verified resolution is unknown: no real tickets were resolved.
+**CFA tied the informed reference.** They also agreed on all ten separate retry decisions. Both share the same input validation, audit checks and safety rules. Only the routing of valid requests differs in implementation. This is not a comparison against a deployed vendor queue. Fewer proposed notices are not automatically better. No reviewer time, savings or external adoption have been measured.
 
-## Where the evidence stops
+## What real logs can tell us
 
-This is an offline triage experiment, not an approval system. The host supplies the current verdict independently of the replay. The program does not call the Ecology evaluator, issue grants, send notifications or close tickets. RECHECK always goes back to the host. Match output rows to input requests; the output does not contain a trusted destination.
+Two [GitHub Actions histories](RETRY-EVIDENCE.md) show why checking only the latest attempt can be misleading and why a retry alone isn't evidence of a failure. The cases above are synthetic. No review decision about either public project is inferred.
 
-The host owns the scope, artifact identity inside the state token, complete history since acknowledgment, duplicate classification, and the meaning of a reviewed event. For rows without a ticket it must first account for any outstanding review in the current verdict and mandatory flag. V1 does not reconstruct event lineage, validate prior acknowledgment against its old deadline, reconcile overlapping requests or authenticate the input. Use only bounded synthetic data. Do not drive a live queue from these results.
+## Integration boundary
 
-[Input contract](REVIEW-REPLAY.md) · [Original exercise](../REVIEW-ONCE.md) · [Measuring actual costs](../ECONOMICS.md)
+The host supplies trusted, scoped snapshots, the deadline in force at acknowledgement, source history and owner-confirmed review status. Notification delivery alone is not a review. A host that mislabels a new failure as a duplicate can fool both checks. Rows without a ticket need outstanding obligations represented in the host verdict and mandatory flag. Escalations omit input identifiers: retain the original row mapping. Do not use this CLI to drive a live queue.
 
-The [MIT license](LICENSE) here covers this directory only.
+The program does not call the Ecology evaluator, reconstruct event lineage, authenticate records, mutate tickets or grant authority. The next useful comparison is the effort to reconstruct the same verified evidence after a worker change, with a native queue that can read the same history.
+
+[Input contract](REVIEW-REPLAY.md) · [Original exercise](../REVIEW-ONCE.md) · [Measuring actual costs](../ECONOMICS.md) · [Directory license](LICENSE)

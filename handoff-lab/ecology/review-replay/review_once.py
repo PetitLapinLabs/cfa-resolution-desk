@@ -4,7 +4,7 @@ import json
 from collections import Counter
 
 LABELS = ("OPEN", "LINK", "UPDATE", "ESCALATE", "RECHECK")
-MODES = ("noisy", "competent", "intervention")
+MODES = ("noisy", "competent", "native", "intervention")
 
 
 def require(condition, code="INVALID_SCHEMA"):
@@ -55,6 +55,18 @@ def audit(a, key, tid, start, end):
                 "UNREVIEWED_OBJECTION")
 
 
+def native(cur, old):
+    if cur[3] == "positive":
+        return "RECHECK", "CURRENT_POSITIVE"
+    if old is None:
+        return "OPEN", "NO_TICKET"
+    if cur[0] != old[0]:
+        return "UPDATE", "STATE_CHANGED"
+    if cur[2] != old[2]:
+        return "UPDATE", "DUE_CHANGED"
+    return "LINK", "ACK_UNCHANGED"
+
+
 def decide(r, mode="intervention"):
     try:
         require(mode in MODES)
@@ -75,13 +87,15 @@ def decide(r, mode="intervention"):
             fields(a, "ticket scope at snapshot")
             require(token(a["ticket"]) == tid and scope(a["scope"]) == key, "ACK_SCOPE")
             at, old = integer(a["at"]), snapshot(a["snapshot"])
-            require(at <= now and old[3:] == ("negative", "valid"), "INVALID_ACK")
-            if mode == "intervention":
+            require(at <= now and at < old[2] and old[3:] == ("negative", "valid"), "INVALID_ACK")
+            if mode in ("native", "intervention"):
                 audit(r["audit"], key, tid, at, now)
         require(not r["mandatory"], "MANDATORY")
         require(cur[4] == "valid", "REVOKED")
         require(t is None or old[1] == cur[1], "AUTHORITY_CHANGED")
         require(now < cur[2], "DEADLINE")
+        if mode == "native":
+            return native(cur, None if t is None else old)
         if cur[3] == "positive":
             return "RECHECK", "CURRENT_POSITIVE"
         if mode == "noisy":
@@ -156,14 +170,28 @@ def report(rows):
             label, reason = decide(r, mode)
             if type(ident) is str and duplicates[ident] > 1:
                 label, reason = "ESCALATE", "DUPLICATE_ID"
-            decisions.append(dict(row=n, id=ident if type(ident) is str else None,
-                                  disposition=label, reason=reason))
+            decision = dict(row=n, disposition=label, reason=reason)
+            if label != "ESCALATE":
+                decision["id"] = ident
+                if r["ticket"] is not None:
+                    decision["ticket_ref"] = dict(scope=r["scope"].copy(), ticket=r["ticket"]["id"])
+            decisions.append(decision)
         counts = Counter(d["disposition"] for d in decisions)
         result[mode] = dict(counts={k: counts[k] for k in LABELS},
                             proposed_notices=sum(counts[k] for k in ("OPEN", "UPDATE", "ESCALATE")),
                             decisions=decisions)
-    delta = result["competent"]["proposed_notices"] - result["intervention"]["proposed_notices"]
-    result["notice_comparison"] = "tie" if not delta else f"{-delta:+d} vs competent"
+    delta = result["native"]["proposed_notices"] - result["intervention"]["proposed_notices"]
+    result["notice_comparison"] = "tie" if not delta else f"{-delta:+d} vs native"
+    return result
+
+
+def demo_report():
+    result = report(demo())
+    required = {1, 3, 4, 5, 7, 8, 10, 13, 15, 16, 18, 19}
+    for mode in MODES:
+        result[mode]["missed_notices"] = [
+            d["row"] for d in result[mode]["decisions"]
+            if d["row"] in required and d["disposition"] in ("LINK", "RECHECK")]
     return result
 
 
@@ -180,12 +208,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         if args.demo:
-            rows = demo()
+            result = demo_report()
         else:
             with open(args.input, encoding="utf-8") as stream:
                 rows = json.load(stream, object_pairs_hook=unique,
                                  parse_constant=lambda x: require(False))
-        print(json.dumps(report(rows)))
+            result = report(rows)
+        print(json.dumps(result))
     except (ValueError, OSError, RecursionError):
         print(json.dumps({"disposition": "ESCALATE", "reason": "INVALID_INPUT"}))
         raise SystemExit(2)
