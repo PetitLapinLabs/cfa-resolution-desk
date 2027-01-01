@@ -10,6 +10,10 @@ CFA Ecology is a small Python library and command-line lab for testing that ques
 
 In the browser, try **Lose shared root → Cascade once → Repair → Revoke grant**. The first loss leaves two valid sources. The next removes one too many. Access can be revoked independently of the evidence. These are recorded evaluations, not a live deployment.
 
+## Ask from an agent
+
+Use the [read-only MCP tool](../MCP-ADVISORY.md) to look up an owner-prepared snapshot by case ID. An agent cannot turn a proposed action into authority. For a release, two green views of the same GitHub run count as one origin. [See the workflow replay and the cost study](ECONOMICS.md).
+
 ## Start with one broken case
 
 Run from `handoff-lab/` with Python 3.11+. No package install, paid provider, account or network access is needed.

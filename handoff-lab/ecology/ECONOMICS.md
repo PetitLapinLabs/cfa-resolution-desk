@@ -34,3 +34,18 @@ Use one authorized queue, e.g. a release engineering team. An agent submits a re
 ### Data to retain locally for the comparison
 
 For each job: pseudonymous owner and work identifiers, start and deadline, task type, review policy version and authorization version, input revision, notification reason, timestamps, charged usage, reviewer minutes, final owner-verified outcome and time, reopening status. Keep the link to underlying records with the owner. A request identifier is not a job identifier.
+
+## A negative control from our own releases
+
+We checked the four completed Pages workflows visible in this repository when the study ran. Each had one recorded attempt and three successful jobs.
+
+| Actions run | Commit | Jobs checked |
+|---|---|---|
+| [53100656351](https://github.com/PetitLapinLabs/cfa-resolution-desk/actions/runs/53100656351) | `803c63dc` | 3 |
+| [53097752729](https://github.com/PetitLapinLabs/cfa-resolution-desk/actions/runs/53097752729) | `c99e6d8c` | 3 |
+| [53094652717](https://github.com/PetitLapinLabs/cfa-resolution-desk/actions/runs/53094652717) | `7c6ca77b` | 3 |
+| [52837652459](https://github.com/PetitLapinLabs/cfa-resolution-desk/actions/runs/52837652459) | `a08b8f14` | 3 |
+
+Each workflow result and its job summary produced two green views but only one origin. In the [two-source exercise](examples/github-run.json), all four returned REVIEW; counting labels alone returned READY. These are real deployment records evaluated against a hypothetical requirement for independent checks. They are not reports of failed deployments.
+
+**Zero duplicate jobs established.** The four releases had distinct commit IDs. Two views of one run prove nothing about how many times a human reviewed it. We measured no reviewer time here and claim no financial saving. To test rework, use separate request and review histories with observed operator touches.
