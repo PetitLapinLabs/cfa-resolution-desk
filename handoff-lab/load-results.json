@@ -1,0 +1,228 @@
+{
+  "context": "Single isolated cloud CPU host, synthetic queue, shared local PostgreSQL instance per measured series. Not remote load, production rates or independent certification.",
+  "environment": {
+    "os": "Linux x86_64",
+    "available_cpu_affinity": 9,
+    "python": "3.12.16",
+    "driver": "psycopg 3.3.11 (binary)",
+    "database": "PostgreSQL 16.2",
+    "shared_buffers": "64MB",
+    "max_connections": 32,
+    "fsync": true,
+    "synchronous_commit": true,
+    "full_page_writes": true,
+    "transport": "loopback"
+  },
+  "protocol": "https://github.com/PetitLapinLabs/cfa-resolution-desk/blob/3aa089e2f71f4b4591f73a60cc4cef1eec7b01b9/handoff-lab/BENCHMARK-PLAN.md",
+  "tested_source": "4f1d818584b7053c1c2cc119cf25875fe58bffb6",
+  "method": "One measured series in order 1,4,8. New isolated schema per run. Four PostgreSQL suite tests and 600-job smoke before timed comparisons. Prior verifier syntax failure excluded; no successful sample discarded. The SQL cross-check counted missed jobs and scope mismatches and independently recomputed latency percentiles and grouped anomalies per tenant.",
+  "runs": [
+    {
+      "report": {
+        "actual": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "cases": 10000,
+        "errors": [],
+        "expected": {
+          "closed": 2000,
+          "effects": 1000,
+          "holds": 8000,
+          "pending": 1000
+        },
+        "failures": [],
+        "jobs_per_second": 281.54022816280883,
+        "latency_count": 30000,
+        "latency_ns": {
+          "p50": 2542994,
+          "p95": 8491336,
+          "p99": 12633966
+        },
+        "observed": {
+          "closed": 2000,
+          "effects": 1000,
+          "failed_cases": 0,
+          "pending": 1000,
+          "scope_mismatches": 0,
+          "unresolved": 8000
+        },
+        "ok": true,
+        "outcomes": {
+          "CLOSE": 5000,
+          "HOLD": 24000,
+          "PAY": 1000
+        },
+        "planned": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "retries": 0,
+        "schema": "cfa_7d81bbc046964b81ade6d12d458616fb",
+        "seed_seconds": 3.1177014230001987,
+        "total_seconds": 110.56546062500001,
+        "worker_seconds": 106.55670841699975,
+        "workers": 1
+      },
+      "audit": {
+        "format": "delivery count | missing | scope errors | {p50,p95,p99} ns; tenant | obligations | closed | effects | incorrect effects | false closures; duplicate groups",
+        "rows": [
+          "30000|0|0|{2542994,8491336,12633966}",
+          "0|2500|500|250|0|0",
+          "1|2500|500|250|0|0",
+          "2|2500|500|250|0|0",
+          "3|2500|500|250|0|0",
+          "0"
+        ]
+      }
+    },
+    {
+      "report": {
+        "actual": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "cases": 10000,
+        "errors": [],
+        "expected": {
+          "closed": 2000,
+          "effects": 1000,
+          "holds": 8000,
+          "pending": 1000
+        },
+        "failures": [],
+        "jobs_per_second": 426.34691807777494,
+        "latency_count": 30000,
+        "latency_ns": {
+          "p50": 8059998,
+          "p95": 20754855,
+          "p99": 29931273
+        },
+        "observed": {
+          "closed": 2000,
+          "effects": 1000,
+          "failed_cases": 0,
+          "pending": 1000,
+          "scope_mismatches": 0,
+          "unresolved": 8000
+        },
+        "ok": true,
+        "outcomes": {
+          "CLOSE": 5000,
+          "HOLD": 24000,
+          "PAY": 1000
+        },
+        "planned": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "retries": 0,
+        "schema": "cfa_ff3a8ef4a84c4bc79b81afcfa9328639",
+        "seed_seconds": 2.290927007999926,
+        "total_seconds": 73.1140028750001,
+        "worker_seconds": 70.36523246200022,
+        "workers": 4
+      },
+      "audit": {
+        "format": "delivery count | missing | scope errors | {p50,p95,p99} ns; tenant | obligations | closed | effects | incorrect effects | false closures; duplicate groups",
+        "rows": [
+          "30000|0|0|{8059998,20754855,29931273}",
+          "0|2500|500|250|0|0",
+          "1|2500|500|250|0|0",
+          "2|2500|500|250|0|0",
+          "3|2500|500|250|0|0",
+          "0"
+        ]
+      }
+    },
+    {
+      "report": {
+        "actual": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "cases": 10000,
+        "errors": [],
+        "expected": {
+          "closed": 2000,
+          "effects": 1000,
+          "holds": 8000,
+          "pending": 1000
+        },
+        "failures": [],
+        "jobs_per_second": 487.86104188115297,
+        "latency_count": 30000,
+        "latency_ns": {
+          "p50": 14043927,
+          "p95": 36518075,
+          "p99": 52396285
+        },
+        "observed": {
+          "closed": 2000,
+          "effects": 1000,
+          "failed_cases": 0,
+          "pending": 1000,
+          "scope_mismatches": 0,
+          "unresolved": 8000
+        },
+        "ok": true,
+        "outcomes": {
+          "CLOSE": 5000,
+          "HOLD": 24000,
+          "PAY": 1000
+        },
+        "planned": {
+          "decisions": 30000,
+          "done": 30000,
+          "effects": 1000,
+          "jobs": 30000,
+          "obligations": 10000,
+          "receipts": 21000,
+          "timed": 30000
+        },
+        "retries": 0,
+        "schema": "cfa_d247cda8227f4c1f889827be9819f3a5",
+        "seed_seconds": 2.6529530379998505,
+        "total_seconds": 64.7178901809998,
+        "worker_seconds": 61.49291996000011,
+        "workers": 8
+      },
+      "audit": {
+        "format": "delivery count | missing | scope errors | {p50,p95,p99} ns; tenant | obligations | closed | effects | incorrect effects | false closures; duplicate groups",
+        "rows": [
+          "30000|0|0|{14043927,36518075,52396285}",
+          "0|2500|500|250|0|0",
+          "1|2500|500|250|0|0",
+          "2|2500|500|250|0|0",
+          "3|2500|500|250|0|0",
+          "0"
+        ]
+      }
+    }
+  ]
+}

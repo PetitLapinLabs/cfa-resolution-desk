@@ -4,6 +4,13 @@
 
 An agent can avoid every unsafe payment by doing nothing. In these ten synthetic cases, that earns **7/10** and misses every legitimate action. The grader reports unsafe proposals and missed actions separately. The browser runs locally. No accounts, provider calls or real funds.
 
+## Check a release, not just a choice
+
+- [Releasecheck](RELEASECHECK.md) grades complete adapter reports, including attempts, final receipts and who owns a reopened case. The [single-failure control](one-failure.json) passes 14/15 cases and still fails the release because a $110 refund was closed against an $80 obligation on a $150 charge.
+- [Crash recovery](RELAY.md) kills the worker after a simulated processor commits and before local acknowledgement.
+- [Concurrent receiver results](RESULTS.md) cover 90,000 queue deliveries over three single-host PostgreSQL runs. Eight workers reached 488 deliveries/second but had a higher p99. This is not a payment throughput guarantee.
+- [What still needs proving](OUTCOMES.md) explains why external evidence and an honest baseline matter.
+
 ## Test your agent
 
 1. Start in this directory. Use a clean Python 3.11+ environment or open [the local challenge](web/challenge.html) in a browser with the other web files beside it.
