@@ -116,8 +116,8 @@ def _campaign(domain, definitions, variant, metrics):
     opposition = [o for o in disputed if o["channel"] == "A1"]
     step("contradiction", "Working shared source contradicts independent agreement",
          fresh + opposition)
-    step("blocked_contradiction", "Unavailable shared contradiction excluded",
-         fresh + opposition, down=[shared])
+    step("blocked_contradiction", "Outage cannot erase a retained contradiction",
+         fresh + opposition, actual=bad, down=[shared])
     foreign = deepcopy(fresh)
     for o in foreign:
         o["payload"]["tenant"] = "other-tenant"

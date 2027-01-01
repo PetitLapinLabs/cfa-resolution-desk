@@ -154,7 +154,6 @@ def _evaluate(m, observations, c, method):
             path = paths[source]
             if path & down:
                 blocked.append({"source": source, "unavailable": sorted(path & down)})
-                continue
             row = latest.get((fid, source))
             if row is None:
                 unknown.append({"source": source, "reason": "missing"})
@@ -171,7 +170,7 @@ def _evaluate(m, observations, c, method):
             if len(values) > 1 or fresh[0] != (type(expected), expected):
                 item["reason"] = "equivocation" if len(values) > 1 else "contradiction"
                 conflicts.append(item)
-            else:
+            elif not path & down:
                 support.append(item)
         if method == "naive":
             candidates = [dict(item, channel=alias) for item in support

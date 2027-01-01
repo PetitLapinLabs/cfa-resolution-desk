@@ -69,10 +69,62 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(naive(self.m, rows, self.c)["action_ready"])
         self.c["unavailable"] = ["root"]
         report = self.check(rows)
+        self.assertFalse(report["evidence_ready"])
+        self.assertFalse(report["action_ready"])
+        fact = report["facts"][0]
+        self.assertEqual([x["source"] for x in fact["conflicts"]], ["A"])
+        self.assertEqual([x["source"] for x in fact["selected"]], ["B", "C"])
+        self.assertEqual(len(fact["blocked"]), 2)
+        self.assertFalse(naive(self.m, rows, self.c)["action_ready"])
+        # A separate stateless case without the contradictory observation.
+        rows = rows[1:]
+        report = self.check(rows)
+        self.assertTrue(report["evidence_ready"])
         self.assertTrue(report["action_ready"])
-        self.assertEqual(len(report["facts"][0]["blocked"]), 2)
+        self.assertEqual(report["facts"][0]["conflicts"], [])
+        self.assertTrue(naive(self.m, rows, self.c)["action_ready"])
         self.c["unavailable"].append("B")
         self.assertFalse(self.check(rows)["evidence_ready"])
+        self.assertFalse(naive(self.m, rows, self.c)["action_ready"])
+
+    def test_offline_equivocation_and_correction(self):
+        self.c["unavailable"] = ["root"]
+        rows = [obs("A1", 0), obs("A2", 1), obs("B"), obs("C")]
+        report = self.check(rows)
+        self.assertFalse(report["evidence_ready"])
+        self.assertFalse(report["action_ready"])
+        fact = report["facts"][0]
+        self.assertEqual([x["source"] for x in fact["conflicts"]], ["A"])
+        self.assertEqual(fact["conflicts"][0]["reason"], "equivocation")
+        self.assertEqual([x["source"] for x in fact["selected"]], ["B", "C"])
+        self.assertFalse(naive(self.m, rows, self.c)["action_ready"])
+        rows.append(obs("A2", 1, revision=2))
+        report = self.check(rows)
+        self.assertTrue(report["evidence_ready"])
+        self.assertTrue(report["action_ready"])
+        fact = report["facts"][0]
+        self.assertEqual(fact["conflicts"], [])
+        self.assertEqual([x["source"] for x in fact["selected"]], ["B", "C"])
+        self.assertIn("A", [x["source"] for x in fact["blocked"]])
+        self.assertTrue(naive(self.m, rows, self.c)["action_ready"])
+
+    def test_offline_contradiction_expiry_and_replay(self):
+        self.c["unavailable"] = ["root"]
+        contradiction = obs("A1", 0, at=90)
+        rows = [contradiction, obs("B", at=100), obs("C", at=100)]
+        report = self.check(rows)
+        self.assertFalse(report["action_ready"])
+        self.assertEqual(report["facts"][0]["conflicts"][0]["source"], "A")
+        self.assertFalse(naive(self.m, rows, self.c)["action_ready"])
+        self.c["as_of"] = 101
+        for observations in (rows, rows + [deepcopy(contradiction)]):
+            report = self.check(observations)
+            self.assertTrue(report["evidence_ready"])
+            self.assertTrue(report["action_ready"])
+            fact = report["facts"][0]
+            self.assertEqual(fact["conflicts"], [])
+            self.assertEqual([x["source"] for x in fact["selected"]], ["B", "C"])
+            self.assertTrue(naive(self.m, observations, self.c)["action_ready"])
 
     def test_revisions_and_replay(self):
         rows = [obs("A1", at=89), obs("A2"), obs("B")]
@@ -171,7 +223,7 @@ class CampaignTests(unittest.TestCase):
             "recovery": (1, 1, 1), "epoch_changed": (0, 0, 0),
             "revoked": (0, 0, 0), "renewed": (1, 1, 1),
             "stale": (1, 0, 0), "stale_replay": (1, 0, 0),
-            "contradiction": (1, 0, 0), "blocked_contradiction": (1, 1, 1),
+            "contradiction": (1, 0, 0), "blocked_contradiction": (0, 0, 0),
             "wrong_scope": (1, 0, 0), "same_revision": (1, 0, 0),
             "correction": (1, 1, 1), "aliases_only": (0, 0, 1),
             "shared_only": (0, 0, 1), "all_wrong": (0, 1, 1),
@@ -201,8 +253,13 @@ class CampaignTests(unittest.TestCase):
             counts = result["metrics"][name]
             self.assertEqual(sum(counts.values()), 12 * len(cases))
             self.assertEqual(counts["false_accept"], false_accepts)
-        self.assertEqual(result["metrics"]["ecology"]["honest_continuity"], 72)
+        self.assertEqual(result["metrics"]["ecology"]["honest_continuity"], 60)
         self.assertEqual(result["metrics"]["ecology"]["truthful_hold"], 84)
+        self.assertEqual(result["metrics"]["ecology"]["correct_hold"], 72)
+        self.assertEqual(result["metrics"]["naive"]["honest_continuity"], 60)
+        self.assertEqual(result["metrics"]["naive"]["correct_hold"], 48)
+        self.assertEqual(result["metrics"]["hold_all"]["truthful_hold"], 144)
+        self.assertEqual(result["metrics"]["hold_all"]["correct_hold"], 84)
 
     def test_cli_campaigns_and_bounds(self):
         self.assertEqual(cli("--demo"), (0, run()))

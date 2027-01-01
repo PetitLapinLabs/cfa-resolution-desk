@@ -22,6 +22,12 @@ python -B -m ecology --evaluate ecology/examples/shared_outage.json
 - [After the outage](examples/blocked_contradiction.json): the defective version reported READY. **Only `context.unavailable` changed.** The expected result is REVIEW.
 - [Same outage without the objection](examples/shared_outage.json): READY. A blanket outage stop would break this control.
 
+## After the repair
+
+An unavailable path can no longer provide positive support. Its fresh contradictions and conflicting same-revision values still count. Newer evidence or expiry can clear the objection under the input contract. Restoring the source is not sufficient on its own.
+
+The fixed CLI returned **REVIEW / REVIEW / READY** on the three inputs, by filename and stdin. All 12 blocked-objection cases now held; all 12 ordinary single shared outages still proceeded. The rest of the outcomes are in [the matched replay](RESULTS.md).
+
 ## Before the repair
 
 Four variants across refunds, contractor offboarding and software release. Each has 19 steps. The 228 synthetic classifications below are correlated, not field rates.

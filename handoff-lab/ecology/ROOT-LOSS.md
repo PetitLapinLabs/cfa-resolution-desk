@@ -28,3 +28,7 @@ Check all three pairs, then repeat after removal of each root. The combinatorial
 The six cases are easy to verify by hand. Remove root 1. A pair can survive only if there are two channels depending solely on 2 and 3 respectively. Impose the analogous requirement for removing 2 and 3, and the three channels must occupy all three singleton roots. No probabilistic independence assumption is needed.
 
 **These counts describe a finite design space, not the probability that real software will fail.** A real service can have an unrecorded common dependency, incorrect observations or a policy that needs more than two sources.
+
+## Result
+
+Run `python -B topology_probe.py` from `handoff-lab/`. Its [saved result](../topology-report.json) matched all four reference counts. The separate reverse-order replay is reported in [Results](RESULTS.md).

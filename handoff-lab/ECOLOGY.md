@@ -34,7 +34,7 @@ The last command reads UTF-8 JSON from standard input. Each successful command
 other than the test runner emits one JSON document. Evaluation accepts files
 or standard input up to 2,000,000 bytes.
 
-Nine tests passed on Windows and Linux. **Known failing control:** removing a source can erase its still-fresh contradiction. This snapshot exists to reproduce that defect. See [the failure record](ecology/FAILURE-001.md). Not for operational use.
+All 11 tests passed on Windows and Linux. See [the project](ecology/README.md), [what broke](ecology/FAILURE-001.md) and [measured results](ecology/RESULTS.md).
 
 ## Input
 
@@ -186,13 +186,17 @@ earliest observed_at across channels. A replay with a later timestamp cannot
 refresh that value. A record is fresh when its age is between zero and
 max_age inclusive.
 
-Different values at the same revision constitute equivocation. A working
-source with an equivocation and at least one fresh value blocks readiness
-until a higher revision supersedes the conflict or the entire revision ages
-out. A revision with no fresh values is stale and supplies no support.
+Different values at the same revision constitute equivocation. A source
+with an equivocation and at least one fresh value blocks readiness even
+when its path is unavailable. The conflict persists until a higher revision
+supersedes it or the entire revision ages out. A revision with no fresh values is stale and supplies no support.
 
-Every fresh, working, eligible contradiction blocks its fact, regardless of
-how many other sources agree. The evaluator never takes a majority vote.
+Every retained fresh contradiction from an eligible source blocks its fact,
+even when its path is unavailable, regardless of how many other sources
+agree. An unavailable source never contributes positive support.
+
+A source may appear in both `blocked` and `conflicts`. A blocked source
+with missing or stale evidence may also appear in `unknown`. The evaluator never takes a majority vote.
 Missing, stale or unavailable sources cannot supply support. Independent
 alternatives can still satisfy a requirement.
 
@@ -299,7 +303,7 @@ Each campaign has 19 steps.
     stale                  All observations expired
     stale_replay           New timestamps repeat an expired revision
     contradiction          Fresh shared source contradicts agreement
-    blocked_contradiction  Contradicting source loses its upstream
+    blocked_contradiction  Upstream outage retains a fresh contradiction
     wrong_scope            All observations belong to another tenant
     same_revision          Conflicting values at the same revision
     correction             Higher revision repairs equivocation
@@ -331,9 +335,9 @@ The expected counts for one variant across all three domains are shown
 below. These are regression expectations derived from the fixtures.
 
     Method     false_accept  honest_continuity  truthful_hold  correct_hold
-    ecology               3                 18             21            15
-    naive                 9                 18             21             9
-    hold_all              0                  0             39            18
+    ecology               3                 15             21            18
+    naive                 9                 15             21            12
+    hold_all              0                  0             36            21
 
 In aliases_only, the observed claim is obsolete relative to actual ground
 truth while its observation timestamps remain inside the freshness window.
