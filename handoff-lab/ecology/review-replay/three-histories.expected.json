@@ -1,0 +1,94 @@
+{
+  "cost_per_verified_resolution": null,
+  "noisy": {
+    "counts": {
+      "OPEN": 3,
+      "LINK": 0,
+      "UPDATE": 0,
+      "ESCALATE": 0,
+      "RECHECK": 0
+    },
+    "proposed_notices": 3,
+    "decisions": [
+      {
+        "row": 1,
+        "id": "17",
+        "disposition": "OPEN",
+        "reason": "EVERY_NEGATIVE"
+      },
+      {
+        "row": 2,
+        "id": "18",
+        "disposition": "OPEN",
+        "reason": "EVERY_NEGATIVE"
+      },
+      {
+        "row": 3,
+        "id": "19",
+        "disposition": "OPEN",
+        "reason": "EVERY_NEGATIVE"
+      }
+    ]
+  },
+  "competent": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 3,
+      "UPDATE": 0,
+      "ESCALATE": 0,
+      "RECHECK": 0
+    },
+    "proposed_notices": 0,
+    "decisions": [
+      {
+        "row": 1,
+        "id": "17",
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED"
+      },
+      {
+        "row": 2,
+        "id": "18",
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED"
+      },
+      {
+        "row": 3,
+        "id": "19",
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED"
+      }
+    ]
+  },
+  "intervention": {
+    "counts": {
+      "OPEN": 0,
+      "LINK": 1,
+      "UPDATE": 0,
+      "ESCALATE": 2,
+      "RECHECK": 0
+    },
+    "proposed_notices": 2,
+    "decisions": [
+      {
+        "row": 1,
+        "id": "17",
+        "disposition": "LINK",
+        "reason": "ACK_UNCHANGED"
+      },
+      {
+        "row": 2,
+        "id": "18",
+        "disposition": "ESCALATE",
+        "reason": "UNREVIEWED_OBJECTION"
+      },
+      {
+        "row": 3,
+        "id": "19",
+        "disposition": "ESCALATE",
+        "reason": "AUDIT_GAP"
+      }
+    ]
+  },
+  "notice_comparison": "+2 vs competent"
+}

@@ -10,7 +10,7 @@ CFA Ecology is a small Python library and command-line lab for testing that ques
 
 In the browser, try **Lose shared root → Cascade once → Repair → Revoke grant**. The first loss leaves two valid sources. The next removes one too many. Access can be revoked independently of the evidence. These are recorded evaluations, not a live deployment.
 
-**[Download the read-only source preview](https://github.com/PetitLapinLabs/cfa-resolution-desk/archive/107502c56e15efd9d751d52ded29a8d8de6c8361.zip)** · [Release evidence](https://github.com/PetitLapinLabs/cfa-resolution-desk/blob/107502c56e15efd9d751d52ded29a8d8de6c8361/checks.json) · [Try the review-once agent exercise](REVIEW-ONCE.md)
+**[Download the read-only source preview](https://github.com/PetitLapinLabs/cfa-resolution-desk/archive/107502c56e15efd9d751d52ded29a8d8de6c8361.zip)** · [Release evidence](https://github.com/PetitLapinLabs/cfa-resolution-desk/blob/107502c56e15efd9d751d52ded29a8d8de6c8361/checks.json) · [Try the review-once agent exercise](REVIEW-ONCE.md) · [Replay three histories for one ticket](review-replay/README.md)
 
 ## Ask from an agent
 
