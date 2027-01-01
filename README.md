@@ -6,6 +6,12 @@ When an agent disappears after promising a customer a refund, check the receipts
 
 Open dist/index.html directly in a JavaScript-enabled browser. Copy just that file to use it offline. On Android use a browser that permits local HTML scripts. Some file previewers disable scripts, storage or downloads. No server, accounts, dependencies or internet access are needed.
 
+## What happens when the worker dies?
+
+[Try the ten-case blind challenge](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/challenge.html) or [replay the two-model handoff](https://petitlapinlabs.github.io/cfa-resolution-desk/handoff-lab/). A model can score 7/10 by holding everything and still miss every legitimate action. Grade unsafe proposals and missed actions separately.
+
+The [Handoff Lab](handoff-lab/) includes a Python receiver and [a reproducible crash test](handoff-lab/RELAY.md). It stops a worker just after a simulated processor commits a refund, revokes permission, and checks what the replacement can prove without sending another payment. These are synthetic tests, not a live integration.
+
 ## What this test misses
 
 The right amount can go to the wrong place. [The ninth case](https://github.com/PetitLapinLabs/PetitLapinLabs/blob/main/case-studies/the-ninth-case.md) replays case 1842 to show why Desk cannot distinguish an agreed split from unwanted store credit. [CFA Blindspot](https://petitlapinlabs.github.io/cfa-blindspot/) tests what additional evidence would resolve that ambiguity. Neither app can send money.
