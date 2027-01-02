@@ -249,5 +249,63 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(hypothesis.failed_job_recovery(run)["reason"], "INVALID_EVIDENCE")
 
 
+class ReviewCliTests(unittest.TestCase):
+    def test_review_all_cases(self):
+        cases = dialogue.builtin_cases()
+        self.assertEqual(len(cases), 9)
+        for case in cases:
+            with self.subTest(case=case):
+                proc = subprocess.run(
+                    [sys.executable, '-B', str(ROOT / 'cfa_dialogue.py'), '--review', case],
+                    input=b'', capture_output=True, check=True, timeout=15)
+                report = json.loads(proc.stdout)
+                session = dialogue.Dialogue()
+                intent, expected = 'CHECK', []
+                while intent is not None:
+                    self.assertLess(len(expected), 3)
+                    turn = session.turn(request(case, intent))
+                    expected.append({k: turn[k] for k in (
+                        'intent', 'status', 'review_state', 'next_intent', 'refs', 'charged')})
+                    intent = turn['next_intent']
+                self.assertEqual(report['case_id'], case)
+                self.assertEqual(report['trace'], expected)
+                self.assertEqual(report['total_charged'], sum(t['charged'] for t in expected))
+                self.assertEqual(report['review_state'], turn['review_state'])
+                self.assertIsNone(report['next_intent'])
+                self.assertIs(report['action_allowed'], False)
+                self.assertEqual(report['missing'], turn['missing'])
+                self.assertEqual(report['does_not_imply'], dialogue.describe(turn)[2])
+                self.assertEqual(report.get('question_packet'), turn.get('question_packet'))
+                if 'question_packet' in report:
+                    self.assertIs(report['question_packet']['issued'], False)
+                self.assertNotIn('probes', report)
+                if case == 'silent':
+                    self.assertEqual([t['intent'] for t in expected], ['CHECK', 'CHALLENGE', 'ASK'])
+                    self.assertEqual(report['review_state'], 'WAIT_FOR_HOST_EVIDENCE')
+
+    def test_review_fails_closed(self):
+        from io import StringIO
+        from unittest.mock import patch
+
+        first = dialogue.Dialogue().turn(request('silent', 'CHECK'))
+        bad = [None, {}, dialogue.reject('investigation_error'), RuntimeError('failed'),
+               dict(first, status='error'), dict(first, charged=True),
+               dict(first, action_allowed=True), dict(first, next_intent='CHECK'),
+               dict(first, next_intent='SEND'), dict(first, next_intent=[]),
+               dict(first, next_intent=None, review_state='RESOLVED_IN_SCOPE')]
+        for reply in bad:
+            with self.subTest(reply=reply), patch.object(dialogue.Dialogue, 'turn', side_effect=[reply]) as turn, \
+                    patch.object(sys, 'argv', ['cfa_dialogue.py', '--review', 'silent']), \
+                    patch.object(sys, 'stdout', new_callable=StringIO) as out, \
+                    patch.object(sys, 'stderr', new_callable=StringIO) as err:
+                with self.assertRaises(SystemExit) as failure:
+                    dialogue.main()
+                self.assertNotEqual(failure.exception.code, 0)
+                self.assertEqual(out.getvalue(), '')
+                self.assertIn('review failed', err.getvalue())
+                turn.assert_called_once_with(request('silent', 'CHECK'))
+
+
+
 if __name__ == "__main__":
     unittest.main()

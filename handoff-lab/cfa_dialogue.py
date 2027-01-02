@@ -288,12 +288,72 @@ def export():
     }}
 
 
+def review(case_id):
+    """Follow one local review to a validated terminal turn."""
+    session = Dialogue()
+    trace, seen = [], set()
+    intent = 'CHECK'
+    while intent is not None:
+        if type(intent) is not str or intent not in INTENTS or intent in seen or len(trace) >= 3:
+            raise ValueError('invalid or repeated review intent')
+        seen.add(intent)
+        obj = {'case_id': case_id, 'request_id': case_id + '-' + intent, 'intent': intent}
+        turn = session.turn(obj)
+        if type(turn) is not dict or turn.get('status') in ('rejected', 'error', 'failed'):
+            raise ValueError('review turn rejected or failed')
+        status, result = turn['status'], turn['result']
+        charged, refs = turn['charged'], turn['refs']
+        if (turn['case_id'] != case_id or turn['intent'] != intent or
+                turn['action_allowed'] is not False or turn['replay'] is not False or
+                type(status) is not str or not status or type(result) is not str or
+                not result or result in ('error', 'investigation_error') or
+                type(charged) is not int or charged < 0 or charged != turn['spent'] or
+                type(refs) is not list or not all(type(r) is str and r for r in refs) or
+                type(turn['revision']) is not int or
+                (trace and turn['revision'] != revision)):
+            raise ValueError('invalid review turn')
+        revision = turn['revision']
+        next_intent, state = turn['next_intent'], turn['review_state']
+        if (next_intent, state) != review_route(intent, turn):
+            raise ValueError('inconsistent review transition')
+        if intent == 'ASK':
+            packet = turn['question_packet']
+            if (status != 'question' or result != 'question_prepared' or
+                    turn['investigation_result'] in ('error', 'investigation_error') or
+                    packet['issued'] is not False or packet != specialist(turn)):
+                raise ValueError('invalid or issued review question')
+        elif status == 'question' or 'question_packet' in turn:
+            raise ValueError('unexpected review question')
+        trace.append({'intent': intent, 'status': status, 'review_state': state,
+                      'next_intent': next_intent, 'refs': refs, 'charged': charged})
+        intent = next_intent
+
+    supported, unknown, limit = describe(turn)
+    summary = {'case_id': case_id, 'revision': revision, 'review_state': state,
+               'next_intent': None, 'trace': trace, 'action_allowed': False,
+               'total_charged': sum(step['charged'] for step in trace),
+               'supported': supported, 'unknown': unknown, 'missing': turn['missing'],
+               'does_not_imply': limit}
+    if 'question_packet' in turn:
+        summary['question_packet'] = packet
+    return summary
+
+
+
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--jsonl", action="store_true")
     modes.add_argument("--export", action="store_true")
+    modes.add_argument('--review', choices=tuple(builtin_cases()), help='follow one offline synthetic case to its terminal review state')
     args = parser.parse_args()
+    if args.review is not None:
+        try:
+            output = json.dumps(review(args.review), separators=(',', ':'), allow_nan=False)
+        except Exception:
+            parser.error('review failed: rejected, malformed or inconsistent turn, invalid transition, or investigation error')
+        print(output)
+        return
     if args.export:
         print(json.dumps(export(), separators=(",", ":")))
         return

@@ -101,3 +101,21 @@ The Python helper `failed_job_recovery(run)` accepts trusted host data only. It 
 All tallies must be nonnegative exact integers consistent with the lists and run total. Every initial failure needs exactly one final success or failure. One success and one failure among two matched initial failures gives `0.5` with `MATCHED_IDENTITIES`. Invalid records or tallies yield `INVALID_EVIDENCE`, absent matches yield `UNMATCHED_IDENTITIES`, and an `other` outcome for a matched initial failure yields `NONFINAL_OUTCOMES`. These results carry a null rate.
 
 The calculation measures listed job outcomes only. It cannot establish test equivalence or cause. Proposals cannot supply recovery data. Admission checks schema and references only, so even a false recovery claim can be echoed as an untrusted conjecture. Entailment remains unassessed, confirmation and authorization remain false.
+
+### Run a bounded offline review
+
+From `handoff-lab` in PowerShell, select one built-in synthetic case. Run `python -B cfa_dialogue.py --help` to list the choices.
+
+```powershell
+$json = python -B cfa_dialogue.py --review silent
+if ($LASTEXITCODE -ne 0) { throw 'Review failed' }
+$review = $json | ConvertFrom-Json
+$review.trace | Format-Table intent, status, next_intent, review_state, charged, refs
+$review | Select-Object review_state, total_charged, action_allowed, missing, unknown, does_not_imply | Format-List
+if ($review.question_packet) { $review.question_packet | ConvertTo-Json -Depth 5 }
+python -B -m unittest -v test_peer_contributions.ReviewCliTests
+```
+
+Each invocation starts a fresh local session with deterministic request IDs. It follows `next_intent` from `CHECK` until `null`, allowing at most three distinct turns. For `silent`, the complete containment check still leads to `CHALLENGE`, then `ASK` and `WAIT_FOR_HOST_EVIDENCE`. Stopping on `complete` can also miss an active endpoint referral.
+
+`total_charged` sums the trace charges. References identify evidence without returning raw probes. Questions remain unissued, referrals stay local, and `action_allowed` is always false. A rejected turn, malformed response or invalid transition exits nonzero without printing a review summary.
