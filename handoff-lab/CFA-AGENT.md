@@ -52,3 +52,52 @@ Randomly compare asking reviewers to strike or support a premise against a searc
 ```powershell
 python -B -m unittest -v test_cfa_dialogue cfa_hypothesis
 ```
+
+## Incident review and failed-job recovery
+
+From `handoff-lab`, run this offline PowerShell example.
+
+```powershell
+@(
+    '{"case_id":"silent","request_id":"s1","intent":"CHECK"}'
+    '{"case_id":"silent","request_id":"s2","intent":"CHALLENGE"}'
+    '{"case_id":"silent","request_id":"s3","intent":"ASK"}'
+) | python -B cfa_dialogue.py --jsonl | ForEach-Object {
+    $_ | ConvertFrom-Json | Select-Object intent,status,next_intent,review_state,charged,action_allowed
+}
+$packet = python -B cfa_hypothesis.py --facts | Out-String | ConvertFrom-Json
+$packet.failed_job_recovery | ConvertTo-Json -Depth 5
+$proposal = python -B cfa_hypothesis.py --demo | Out-String | ConvertFrom-Json
+$proposal.hypothesis | ConvertTo-Json -Compress -Depth 5 | python -B cfa_hypothesis.py --jsonl
+python -B -m unittest -v test_peer_contributions test_cfa_dialogue cfa_hypothesis
+```
+
+### Follow the review recommendation
+
+Start with `CHECK`. Follow `next_intent` with a fresh request ID in the same process. Stop at `null`. A complete containment check can still require endpoint review. The recommendation takes at most three turns per unchanged revision.
+
+| Review state | Next intent | Meaning |
+|---|---|---|
+| `ENDPOINT_REVIEW_REQUIRED` | `CHALLENGE` | A network block alone leaves endpoint resolution open. |
+| `QUESTION_NEEDED` | `ASK` | Evidence is insufficient or conflicting. |
+| `WAIT_FOR_HOST_EVIDENCE` | `null` | A question is prepared and unissued. Stop until the host supplies new evidence. |
+| `REFER_OBSERVED_ACCESS` | `null` | Observed access warrants reviewer attention. |
+| `REFER_ACTIVE_ENDPOINT` | `null` | The observed condition remains active. |
+| `RESOLVED_IN_SCOPE` | `null` | Resolution covers only the observed condition. |
+
+An optional `ASK` preserves a decisive review state. No question or referral is sent, no host work is scheduled, and `action_allowed` remains false. Existing request binding, replay, revision and charging rules still apply.
+
+### Interpret the host calculation
+
+`--facts` and admitted JSONL responses include `failed_job_recovery` keyed by the exact run ID string. Each entry has `rate` and `reason`. A numeric rate is the fraction of initially failed jobs with a successful matching outcome on attempt two. A null rate is unavailable and must never be counted as zero or 100 percent.
+
+| Run | Rate | Reason |
+|---|---|---|
+| Temporal `52820066235` | `null` | `UNMATCHED_IDENTITIES` — two initial failures lack stable matching keys. |
+| NVIDIA `52758330196` | `null` | `NO_INITIAL_FAILURES` — zero recorded failures leave no denominator. `action_required` is a run disposition. |
+
+The Python helper `failed_job_recovery(run)` accepts trusted host data only. It assumes two attempts of the same run and head. A measurable run requires complete `jobs` lists in both split entries. Each job needs a unique, case-sensitive `stable_key` within its attempt and an `outcome` of `success`, `failed` or `other`. The host must independently establish identity across attempts. Names, positions, equal counts and green conclusions cannot establish it.
+
+All tallies must be nonnegative exact integers consistent with the lists and run total. Every initial failure needs exactly one final success or failure. One success and one failure among two matched initial failures gives `0.5` with `MATCHED_IDENTITIES`. Invalid records or tallies yield `INVALID_EVIDENCE`, absent matches yield `UNMATCHED_IDENTITIES`, and an `other` outcome for a matched initial failure yields `NONFINAL_OUTCOMES`. These results carry a null rate.
+
+The calculation measures listed job outcomes only. It cannot establish test equivalence or cause. Proposals cannot supply recovery data. Admission checks schema and references only, so even a false recovery claim can be echoed as an untrusted conjecture. Entailment remains unassessed, confirmation and authorization remain false.

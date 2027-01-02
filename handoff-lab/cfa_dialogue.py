@@ -161,6 +161,25 @@ def specialist(answer):
         "missing": list(missing), "issued": False,
     }
 
+def review_route(intent, answer):
+    """Recommend one read-only turn using this revision's findings."""
+    findings = answer["findings"]
+    network, endpoint = findings["network"], findings["endpoint"]
+    if network == "access":
+        return None, "REFER_OBSERVED_ACCESS"
+    if network == "blocked":
+        if intent == "CHECK":
+            return "CHALLENGE", "ENDPOINT_REVIEW_REQUIRED"
+        if endpoint == "active":
+            return None, "REFER_ACTIVE_ENDPOINT"
+        if endpoint == "resolved":
+            return None, "RESOLVED_IN_SCOPE"
+    if intent == "ASK":
+        return None, "WAIT_FOR_HOST_EVIDENCE"
+    return "ASK", "QUESTION_NEEDED"
+
+
+
 class Dialogue:
     """One owner-controlled session. Only turn is model-facing."""
 
@@ -230,6 +249,8 @@ class Dialogue:
                 answer["result"] = "question_prepared"
                 answer["status"] = "question"
                 answer["supported"] = []
+            answer["next_intent"], answer["review_state"] = review_route(intent, answer)
+
             return answer
 
 

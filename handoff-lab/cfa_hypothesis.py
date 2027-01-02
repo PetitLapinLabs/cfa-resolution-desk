@@ -12,6 +12,78 @@ SNAPSHOTS = r"""[
 ]"""
 
 
+def failed_job_recovery(run):
+    """Compute recovery from trusted host tallies and optional stable job keys.
+
+    Each split may contain jobs, a list of {stable_key, outcome} records.
+    The host must establish key stability across attempts independently.
+    """
+    def result(rate, reason):
+        return {"rate": rate, "reason": reason}
+
+    invalid = result(None, "INVALID_EVIDENCE")
+    if type(run) is not dict or type(run.get("attempt")) is not int or run["attempt"] != 2:
+        return invalid
+    split = run.get("split")
+    if type(split) is not dict or set(split) != {"1", "2"}:
+        return invalid
+    first, second = split["1"], split["2"]
+    outcomes = ("failed", "success", "other")
+    for attempt in (first, second):
+        if type(attempt) is not dict:
+            return invalid
+        for field in ("n", *outcomes):
+            count = attempt.get(field)
+            if type(count) is not int or count < 0:
+                return invalid
+        if sum(attempt[field] for field in outcomes) != attempt["n"]:
+            return invalid
+    if type(run.get("total")) is not int or run["total"] != first["n"] + second["n"]:
+        return invalid
+
+    indexes = []
+    for attempt in (first, second):
+        if "jobs" not in attempt:
+            indexes.append(None)
+            continue
+        jobs = attempt["jobs"]
+        if type(jobs) is not list or len(jobs) != attempt["n"]:
+            return invalid
+        index = {}
+        counts = dict.fromkeys(outcomes, 0)
+        for job in jobs:
+            if type(job) is not dict:
+                return invalid
+            key, outcome = job.get("stable_key"), job.get("outcome")
+            if (type(key) is not str or not key or key != key.strip()
+                    or not key.isprintable() or key in index
+                    or type(outcome) is not str or outcome not in outcomes):
+                return invalid
+            index[key] = outcome
+            counts[outcome] += 1
+        if any(counts[field] != attempt[field] for field in outcomes):
+            return invalid
+        indexes.append(index)
+
+    if first["failed"] == 0:
+        return result(None, "NO_INITIAL_FAILURES")
+    initial, final = indexes
+    if initial is None or final is None:
+        return result(None, "UNMATCHED_IDENTITIES")
+    failed = [key for key, outcome in initial.items() if outcome == "failed"]
+    if any(key not in final for key in failed):
+        return result(None, "UNMATCHED_IDENTITIES")
+    if any(final[key] not in ("success", "failed") for key in failed):
+        return result(None, "NONFINAL_OUTCOMES")
+    recovered = sum(final[key] == "success" for key in failed)
+    return result(recovered / len(failed), "MATCHED_IDENTITIES")
+
+
+def _snapshot_recovery():
+    return {run["id"]: failed_job_recovery(run) for run in json.loads(SNAPSHOTS)}
+
+
+
 def facts():
     """Return a fresh packet. Mutating it cannot change the evidence store."""
     return {
@@ -23,6 +95,8 @@ def facts():
         "limits": "No inference about intent, cause, earlier job review or test equivalence.",
         "citation": "Use run id strings as observation IDs. Source URLs are in link.",
         "observations": json.loads(SNAPSHOTS),
+        "failed_job_recovery": _snapshot_recovery(),
+
         "proposal_schema": {
             "refs": "Array of at least two distinct published run IDs, no repeats",
             **dict.fromkeys(FIELDS, "Nonblank printable string, maximum 1200 characters"),
@@ -77,6 +151,8 @@ def propose(line):
             return _reject("Missing or invalid hypothesis field")
     return {"accepted": True, "references_valid": True, "entailment": "not assessed",
             "authorized": False, "confirmed": False, "status": "untrusted conjecture",
+            "failed_job_recovery": _snapshot_recovery(),
+
             "hypothesis": obj}
 
 
