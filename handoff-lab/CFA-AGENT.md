@@ -1,6 +1,8 @@
 # CFA Agent
 
-[CFA Investigator](./INVESTIGATE.md) provides the existing strict MCP agent API. This directory adds two separate Python 3.13 standard-library JSONL interfaces for dialogue and hypothesis admission. Neither is an MCP tool yet.
+[Resume an offline CFA-Agent review across processes](./RESUME.md)
+
+[CFA Investigator](./INVESTIGATE.md) provides the existing strict MCP agent API. This directory adds two separate non-persistent Python 3.13 standard-library JSONL interfaces for dialogue and hypothesis admission. Neither is an MCP tool yet.
 
 ## Connect a model to the dialogue
 
